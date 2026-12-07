@@ -20,7 +20,7 @@ button:disabled { opacity: .6; cursor: wait; }
 .prompt-row { display: flex; align-items: stretch; gap: .5rem; margin-bottom: .5rem; }
 #prompt { flex: 1; min-width: 0; white-space: normal; padding: .5rem; border-radius: 6px; background: #e0e7f0; color: #000; font-family: "Retro", monospace; }
 #hide-keyboard, #hide-keyboard:hover, #hide-keyboard:active, #hide-keyboard:focus { background: #6b7280; color: #fff; }
-#hide-keyboard { min-width: 44px; padding: 0 .75rem; font: bold 1.5rem/1 system-ui, sans-serif; }
+#hide-keyboard { display: none; min-width: 44px; padding: 0 .75rem; font: bold 1.5rem/1 system-ui, sans-serif; }
 .input-row { display: flex; gap: .5rem; }
 input { min-width: 0; flex: 1; background: #101d2d; border: 1px solid #52657a; color: white; border-radius: 6px; padding: .75rem; font: inherit; }
 .error { color: #ffb1ad; padding: 1rem; background: #4a2228; border-radius: 6px; }
@@ -40,3 +40,9 @@ canvas { width: 100%; height: auto; background: #05080f; display: block; border:
 .touch-controls button:active { background: #a4f5d6; color: #0c1a18; }
 .touch-controls button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 [hidden] { display: none !important; }
+@media (hover: none) and (pointer: coarse) { #hide-keyboard { display: block; } }
+.typing .shell { position: fixed; left: 0; right: 0; top: var(--vv-top, 0px); height: var(--vv-height, 100dvh); max-width: none; padding: .5rem .5rem 1rem; display: flex; flex-direction: column; overflow: hidden; }
+.typing header { display: none; }
+.typing .story { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: .5rem; }
+.typing #output { flex: 1; min-height: 0; max-height: none; }
+.typing #status { display: none; }

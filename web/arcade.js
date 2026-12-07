@@ -46,6 +46,7 @@ const arcade = (() => {
 
   function sound(name) {
     const audio = sounds[name].cloneNode();
+    audio.volume = 0.1;
     audio.play().catch(() => {});
   }
 

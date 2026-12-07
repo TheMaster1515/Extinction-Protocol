@@ -74,7 +74,7 @@ class Game:
         self.score_error = False
         self.state = "playing"
         pygame.mixer.music.load(str(ASSETS / "sounds" / "arcade.mp3"))
-        pygame.mixer.music.set_volume(0.4)
+        pygame.mixer.music.set_volume(0.1)
         pygame.mixer.music.play(-1)
 
     def spawn(self, kind, width, height, speed, y):

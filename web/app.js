@@ -174,6 +174,26 @@ $("restart").addEventListener("click", async () => {
   $("welcome").hidden = false;
 });
 
+function fitToKeyboard() {
+  const viewport = window.visualViewport;
+  if (!viewport) return;
+  const root = document.documentElement.style;
+  root.setProperty("--vv-height", viewport.height + "px");
+  root.setProperty("--vv-top", viewport.offsetTop + "px");
+  $("output").scrollTop = $("output").scrollHeight;
+}
+
+function setTyping(typing) {
+  if (!window.matchMedia("(pointer: coarse)").matches) return;
+  document.documentElement.classList.toggle("typing", typing);
+  if (typing) fitToKeyboard();
+}
+
+if (window.visualViewport) {
+  window.visualViewport.addEventListener("resize", fitToKeyboard);
+  window.visualViewport.addEventListener("scroll", fitToKeyboard);
+}
+
 function updateKeyboardButton() {
   const open = document.activeElement === $("answer");
   $("hide-keyboard").textContent = open ? "⌄" : "⌃";
@@ -184,8 +204,12 @@ function updateKeyboardButton() {
 $("answer").addEventListener("focus", () => {
   keyboardDismissed = false;
   updateKeyboardButton();
+  setTyping(true);
 });
-$("answer").addEventListener("blur", updateKeyboardButton);
+$("answer").addEventListener("blur", () => {
+  updateKeyboardButton();
+  setTyping(false);
+});
 $("hide-keyboard").addEventListener("pointerdown", event => event.preventDefault());
 $("hide-keyboard").addEventListener("click", () => {
   if (document.activeElement === $("answer")) {

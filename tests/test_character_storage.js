@@ -48,6 +48,7 @@ function browser(storage = new Map(), failWrites = false, events = [{type: "fini
         json: async () => url === "/api/events" ? {events} : {}
       };
     },
+    window: {matchMedia: () => ({matches: false})},
     arcade: {reset() {}, close() {}, open() {}},
     setTimeout,
     confirm: () => true
