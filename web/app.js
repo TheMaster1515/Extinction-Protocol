@@ -72,27 +72,22 @@ function textTop(output, node, offset) {
   return range.getBoundingClientRect().top - output.getBoundingClientRect().top + output.scrollTop;
 }
 
-function isTouch() {
-  return window.matchMedia("(pointer: coarse)").matches;
-}
-
 function append(text) {
   const output = $("output");
-  const touch = isTouch();
   const now = Date.now();
   if (now - lastAppend > 500) newTextStart = null;
   lastAppend = now;
   const node = document.createTextNode(text);
   output.append(node);
-  // On phones, new text is read from its first visible line instead of its last.
-  if (touch && newTextStart === null && /\S/.test(text)) {
+  // New text is read from its first visible line instead of its last.
+  if (newTextStart === null && /\S/.test(text)) {
     newTextStart = textTop(output, node, text.search(/\S/));
   }
   if (output.textContent.length > 200000) {
     output.textContent = output.textContent.slice(-150000);
     newTextStart = null;
   }
-  output.scrollTop = touch && newTextStart !== null ? newTextStart : output.scrollHeight;
+  output.scrollTop = newTextStart !== null ? newTextStart : output.scrollHeight;
 }
 
 async function poll(current) {
