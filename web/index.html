@@ -50,11 +50,13 @@
         <button id="arcade-pause" class="secondary" hidden>Pause</button>
         <button id="arcade-finish" class="secondary">Return to story</button>
       </div>
-      <div class="touch-controls" aria-label="Arcade controls">
-        <button data-key="ArrowLeft" aria-label="Move left">←</button>
-        <button data-key="ArrowUp" aria-label="Move up">↑</button>
-        <button data-key="ArrowDown" aria-label="Move down">↓</button>
-        <button data-key="ArrowRight" aria-label="Move right">→</button>
+      <div class="touch-controls" role="group" aria-label="Arcade controls">
+        <div class="direction-pad" role="group" aria-label="Movement">
+          <button data-key="ArrowUp" aria-label="Move up">↑</button>
+          <button data-key="ArrowLeft" aria-label="Move left">←</button>
+          <button data-key="ArrowRight" aria-label="Move right">→</button>
+          <button data-key="ArrowDown" aria-label="Move down">↓</button>
+        </div>
         <button data-key="x">Fire</button>
       </div>
     </section>

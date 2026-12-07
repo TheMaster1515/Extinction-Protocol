@@ -24,6 +24,16 @@ input { min-width: 0; flex: 1; background: #101d2d; border: 1px solid #52657a; c
 canvas { width: 100%; height: auto; background: #05080f; display: block; border: 1px solid #52657a; }
 .arcade { font-family: "Retro", monospace; }
 .arcade button, .arcade input { font-family: inherit; }
-.controls, .touch-controls { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: 1rem; }
-.touch-controls button { touch-action: none; }
+.controls { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: 1rem; }
+.touch-controls { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-top: 1rem; }
+.direction-pad { --pad-button-size: clamp(3.25rem, 17vw, 4.5rem); display: grid; grid-template: repeat(3, var(--pad-button-size)) / repeat(3, var(--pad-button-size)); gap: .25rem; }
+.touch-controls button { touch-action: none; user-select: none; -webkit-user-select: none; }
+.direction-pad button { padding: 0; font: bold 2rem/1 system-ui, sans-serif; background: #26394b; color: #e0e7f0; border: 2px solid #52657a; border-radius: 10px; }
+.direction-pad [data-key="ArrowUp"] { grid-area: 1 / 2; }
+.direction-pad [data-key="ArrowLeft"] { grid-area: 2 / 1; }
+.direction-pad [data-key="ArrowRight"] { grid-area: 2 / 3; }
+.direction-pad [data-key="ArrowDown"] { grid-area: 3 / 2; }
+.touch-controls [data-key="x"] { width: clamp(3.75rem, 18vw, 5rem); height: clamp(3.75rem, 18vw, 5rem); padding: 0; border-radius: 50%; }
+.touch-controls button:active { background: #a4f5d6; color: #0c1a18; }
+.touch-controls button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 [hidden] { display: none !important; }

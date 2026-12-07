@@ -14,8 +14,8 @@ python3 web_server.py
 Open https://extinction-protocol.onrender.com/. The website uses the
 existing story and images, and a browser version of the arcade game. Use the
 arrow keys and X to move and fire in the arcade; press P or use the Pause
-button to pause and resume. Touch controls are also available. You can return
-to the story using the button below the game.
+button to pause and resume. On a phone, use the directional pad and Fire
+button below the game. You can return to the story using the button below the game.
 After losing all lives, enter three initials and press Enter or click **Save
 score** to add your score to the high-score list.
 
