@@ -29,6 +29,9 @@ Selecting Chapter 8 again opens the arcade directly, skipping its introduction.
 Choose **Start at a level** to go straight to chapter selection using the saved
 character, or **Design your character** to enter new details. If no character
 is saved, missing details are shown as Unknown and age is 0.
+The answer field stays open between story prompts; use the down arrow beside
+the prompt to hide the phone keyboard; it then becomes an up arrow that shows
+the keyboard again.
 The old shared `files/character.txt` and `files/job.txt` are left untouched and
 are not imported into browser saves. Clearing browser storage or using private
 browsing may remove your character. The desktop game continues to use its local

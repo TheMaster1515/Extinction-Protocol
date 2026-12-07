@@ -16,12 +16,23 @@ function browser(storage = new Map(), failWrites = false, events = [{type: "fini
           elements.set(id, {
             hidden: false, value: "", textContent: "", style: {}, handlers: {},
             addEventListener(type, handler) { this.handlers[type] = handler; },
-            focus() {},
+            focus() {
+              sandbox.document.activeElement = this;
+              if (this.handlers.focus) this.handlers.focus();
+            },
+            blur() {
+              if (sandbox.document.activeElement === this) sandbox.document.activeElement = null;
+              if (this.handlers.blur) this.handlers.blur();
+            },
+            setAttribute(name, value) { this[name] = value; },
+            scrollIntoView(options) { sandbox.scrolled = {id, ...options}; },
             append() {}
           });
         }
         return elements.get(id);
-      }
+      },
+      createTextNode(text) { return text; },
+      querySelector: () => null
     },
     localStorage: {
       getItem(key) { return storage.has(key) ? storage.get(key) : null; },
@@ -108,4 +119,68 @@ test("chapter unlock storage failure is reported", async () => {
   await tab.elements.get("start").handlers.click();
   await new Promise(resolve => setImmediate(resolve));
   assert.match(tab.elements.get("error").textContent, /Could not save.*Chapter 8/i);
+});
+
+test("story input keeps focus while waiting and prevents duplicate answers", async () => {
+  const tab = browser(new Map(), false, [{type: "input", prompt: "Choose:"}]);
+  await tab.elements.get("start").handlers.click();
+  await new Promise(resolve => setImmediate(resolve));
+  vm.runInContext("running = false", tab.sandbox);
+
+  const answer = tab.elements.get("answer");
+  const form = tab.elements.get("input-form");
+  const submit = tab.elements.get("submit-answer");
+  assert.equal(tab.sandbox.document.activeElement, answer);
+  answer.value = "1";
+  let resolveInput;
+  tab.sandbox.fetch = () => new Promise(resolve => { resolveInput = resolve; });
+  const pending = form.handlers.submit({preventDefault() {}});
+  assert.equal(form.hidden, false);
+  assert.equal(tab.sandbox.document.activeElement, answer);
+  assert.equal(submit.disabled, true);
+  await form.handlers.submit({preventDefault() {}});
+  resolveInput({ok: true, json: async () => ({})});
+  await pending;
+  assert.equal(answer.value, "");
+  assert.equal(submit.disabled, true);
+});
+
+test("dismissed keyboard stays dismissed until the answer is focused again", async () => {
+  const tab = browser(new Map(), false, [{type: "input", prompt: "Choose:"}]);
+  await tab.elements.get("start").handlers.click();
+  await new Promise(resolve => setImmediate(resolve));
+  vm.runInContext("running = false", tab.sandbox);
+  const answer = tab.elements.get("answer");
+  const toggle = tab.elements.get("hide-keyboard");
+  toggle.handlers.click();
+  assert.equal(tab.sandbox.document.activeElement, null);
+  assert.equal(toggle.textContent, "⌃");
+  assert.deepEqual(tab.sandbox.scrolled, {id: "input-form", block: "end", behavior: "smooth"});
+
+  vm.runInContext("running = true; poll(generation)", tab.sandbox);
+  await new Promise(resolve => setImmediate(resolve));
+  vm.runInContext("running = false", tab.sandbox);
+  assert.equal(tab.sandbox.document.activeElement, null);
+  toggle.handlers.click();
+  assert.equal(tab.sandbox.document.activeElement, answer);
+  assert.equal(toggle.textContent, "⌄");
+  vm.runInContext("running = true; poll(generation)", tab.sandbox);
+  await new Promise(resolve => setImmediate(resolve));
+  vm.runInContext("running = false", tab.sandbox);
+  assert.equal(tab.sandbox.document.activeElement, answer);
+});
+
+test("a failed answer can be retried without losing focus or text", async () => {
+  const tab = browser(new Map(), false, [{type: "input", prompt: "Choose:"}]);
+  await tab.elements.get("start").handlers.click();
+  await new Promise(resolve => setImmediate(resolve));
+  vm.runInContext("running = false", tab.sandbox);
+  const answer = tab.elements.get("answer");
+  answer.value = "2";
+  tab.sandbox.fetch = async () => { throw new Error("Connection failed"); };
+  await tab.elements.get("input-form").handlers.submit({preventDefault() {}});
+  assert.equal(answer.value, "2");
+  assert.equal(tab.sandbox.document.activeElement, answer);
+  assert.equal(tab.elements.get("submit-answer").disabled, false);
+  assert.match(tab.elements.get("error").textContent, /Connection failed/);
 });

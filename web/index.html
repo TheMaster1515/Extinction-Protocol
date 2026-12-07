@@ -25,10 +25,13 @@
     <section id="story" class="panel story" hidden>
       <div id="output" role="log" aria-live="polite" aria-label="Game story"></div>
       <form id="input-form" hidden>
-        <label id="prompt" for="answer"></label>
+        <div class="prompt-row">
+          <label id="prompt" for="answer"></label>
+          <button id="hide-keyboard" type="button" class="secondary" aria-label="Hide keyboard" title="Hide keyboard">⌄</button>
+        </div>
         <div class="input-row">
           <input id="answer" autocomplete="off" maxlength="1024">
-          <button type="submit">Enter</button>
+          <button id="submit-answer" type="submit">Enter</button>
         </div>
       </form>
       <p id="status" class="muted" role="status">Starting game…</p>

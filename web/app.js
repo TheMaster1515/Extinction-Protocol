@@ -6,6 +6,8 @@ const chapter8Key = "extinction.chapter8Unlocked";
 let running = false;
 let generation = 0;
 let submitting = false;
+let inputReady = false;
+let keyboardDismissed = false;
 
 async function request(path, data) {
   const options = data === undefined ? {} : {
@@ -80,7 +82,9 @@ async function poll(current) {
           $("prompt").textContent = event.prompt || "Enter your response, or press Enter to continue";
           $("input-form").hidden = false;
           $("status").hidden = true;
-          $("answer").focus();
+          inputReady = true;
+          $("submit-answer").disabled = submitting;
+          if (!keyboardDismissed) $("answer").focus();
         } else if (event.type === "image") {
           $("story").style.backgroundImage = `url(${JSON.stringify("/" + event.path)})`;
         } else if (event.type === "arcade") {
@@ -90,6 +94,7 @@ async function poll(current) {
         } else if (event.type === "error") showError(event.message);
         else if (event.type === "finished") {
           running = false;
+          inputReady = false;
           $("input-form").hidden = true;
           $("status").hidden = false;
           $("status").textContent = "Game ended. Start over to play again.";
@@ -158,6 +163,8 @@ $("restart").addEventListener("click", async () => {
   arcade.close();
   $("output").textContent = "";
   $("answer").value = "";
+  inputReady = false;
+  keyboardDismissed = false;
   $("input-form").hidden = true;
   $("story").hidden = true;
   $("arcade").hidden = true;
@@ -167,20 +174,50 @@ $("restart").addEventListener("click", async () => {
   $("welcome").hidden = false;
 });
 
+function updateKeyboardButton() {
+  const open = document.activeElement === $("answer");
+  $("hide-keyboard").textContent = open ? "⌄" : "⌃";
+  $("hide-keyboard").setAttribute("aria-label", open ? "Hide keyboard" : "Show keyboard");
+  $("hide-keyboard").title = open ? "Hide keyboard" : "Show keyboard";
+}
+
+$("answer").addEventListener("focus", () => {
+  keyboardDismissed = false;
+  updateKeyboardButton();
+});
+$("answer").addEventListener("blur", updateKeyboardButton);
+$("hide-keyboard").addEventListener("pointerdown", event => event.preventDefault());
+$("hide-keyboard").addEventListener("click", () => {
+  if (document.activeElement === $("answer")) {
+    keyboardDismissed = true;
+    $("answer").blur();
+    $("input-form").scrollIntoView({block: "end", behavior: "smooth"});
+  } else {
+    $("answer").focus();
+  }
+  updateKeyboardButton();
+});
+$("submit-answer").addEventListener("pointerdown", event => {
+  if (document.activeElement === $("answer")) event.preventDefault();
+});
+
 $("input-form").addEventListener("submit", async event => {
   event.preventDefault();
+  if (!inputReady || submitting) return;
   const value = $("answer").value;
   const prompt = $("prompt").textContent;
-  $("input-form").hidden = true;
+  inputReady = false;
+  $("submit-answer").disabled = true;
   $("status").hidden = false;
   $("status").textContent = "Continuing…";
   if (await send(value)) {
     append((prompt === "Enter your response, or press Enter to continue" ? "" : prompt) + value + "\n");
-    $("answer").value = "";
+    if ($("answer").value === value) $("answer").value = "";
   } else {
-    $("input-form").hidden = false;
+    inputReady = true;
     $("status").hidden = true;
   }
+  $("submit-answer").disabled = !inputReady;
 });
 
 $("arcade-finish").addEventListener("click", async () => {
