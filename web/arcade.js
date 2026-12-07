@@ -22,7 +22,7 @@ const arcade = (() => {
     sounds[name] = new Audio("/arcade/sounds/" + name + ".mp3");
   }
   sounds.arcade.loop = true;
-  sounds.arcade.volume = 0.2;
+  sounds.arcade.volume = 0.1;
   const keys = new Set();
   let active = false;
   let playing = false;
