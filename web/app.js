@@ -8,6 +8,10 @@ let generation = 0;
 let submitting = false;
 let inputReady = false;
 let keyboardDismissed = false;
+let standaloneArcade = false;
+let newTextStart = null;
+let lastAppend = 0;
+let promptInOutput = false;
 
 async function request(path, data) {
   const options = data === undefined ? {} : {
@@ -60,13 +64,35 @@ function saveChapter8Unlock() {
   }
 }
 
+function textTop(output, node, offset) {
+  if (!document.createRange) return output.scrollHeight;
+  const range = document.createRange();
+  range.setStart(node, offset);
+  range.setEnd(node, offset + 1);
+  return range.getBoundingClientRect().top - output.getBoundingClientRect().top + output.scrollTop;
+}
+
+function isTouch() {
+  return window.matchMedia("(pointer: coarse)").matches;
+}
+
 function append(text) {
   const output = $("output");
-  output.append(document.createTextNode(text));
+  const touch = isTouch();
+  const now = Date.now();
+  if (now - lastAppend > 500) newTextStart = null;
+  lastAppend = now;
+  const node = document.createTextNode(text);
+  output.append(node);
+  // On phones, new text is read from its first visible line instead of its last.
+  if (touch && newTextStart === null && /\S/.test(text)) {
+    newTextStart = textTop(output, node, text.search(/\S/));
+  }
   if (output.textContent.length > 200000) {
     output.textContent = output.textContent.slice(-150000);
+    newTextStart = null;
   }
-  output.scrollTop = output.scrollHeight;
+  output.scrollTop = touch && newTextStart !== null ? newTextStart : output.scrollHeight;
 }
 
 async function poll(current) {
@@ -82,6 +108,9 @@ async function poll(current) {
           $("prompt").textContent = event.prompt || "Enter your response, or press Enter to continue";
           $("input-form").hidden = false;
           $("status").hidden = true;
+          // The prompt is also the last line of the story text.
+          promptInOutput = Boolean(event.prompt);
+          if (promptInOutput) append(event.prompt);
           inputReady = true;
           $("submit-answer").disabled = submitting;
           if (!keyboardDismissed) $("answer").focus();
@@ -162,6 +191,7 @@ $("restart").addEventListener("click", async () => {
   generation++;
   arcade.close();
   $("output").textContent = "";
+  newTextStart = null;
   $("answer").value = "";
   inputReady = false;
   keyboardDismissed = false;
@@ -180,7 +210,6 @@ function fitToKeyboard() {
   const root = document.documentElement.style;
   root.setProperty("--vv-height", viewport.height + "px");
   root.setProperty("--vv-top", viewport.offsetTop + "px");
-  $("output").scrollTop = $("output").scrollHeight;
 }
 
 function setTyping(typing) {
@@ -235,7 +264,10 @@ $("input-form").addEventListener("submit", async event => {
   $("status").hidden = false;
   $("status").textContent = "Continuing…";
   if (await send(value)) {
-    append((prompt === "Enter your response, or press Enter to continue" ? "" : prompt) + value + "\n");
+    const showPrompt = !promptInOutput && prompt !== "Enter your response, or press Enter to continue";
+    promptInOutput = false;
+    append((showPrompt ? prompt : "") + value + "\n");
+    newTextStart = null;
     if ($("answer").value === value) $("answer").value = "";
   } else {
     inputReady = true;
@@ -245,6 +277,13 @@ $("input-form").addEventListener("submit", async event => {
 });
 
 $("arcade-finish").addEventListener("click", async () => {
+  if (standaloneArcade) {
+    standaloneArcade = false;
+    arcade.close();
+    $("arcade").hidden = true;
+    $("welcome").hidden = false;
+    return;
+  }
   $("arcade-finish").disabled = true;
   $("arcade").hidden = true;
   $("story").hidden = false;
@@ -258,3 +297,10 @@ $("arcade-finish").addEventListener("click", async () => {
   }
   $("arcade-finish").disabled = false;
 });
+
+if (new URLSearchParams(window.location.search).has("chapter8")) {
+  standaloneArcade = true;
+  $("welcome").hidden = true;
+  $("arcade").hidden = false;
+  arcade.open();
+}

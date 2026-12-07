@@ -25,7 +25,8 @@ button:disabled { opacity: .6; cursor: wait; }
 input { min-width: 0; flex: 1; background: #101d2d; border: 1px solid #52657a; color: white; border-radius: 6px; padding: .75rem; font: inherit; }
 .error { color: #ffb1ad; padding: 1rem; background: #4a2228; border-radius: 6px; }
 canvas { width: 100%; height: auto; background: #05080f; display: block; border: 1px solid #52657a; }
-.arcade { font-family: "Retro", monospace; }
+.arcade { font-family: "Retro", monospace; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+.arcade input { user-select: text; -webkit-user-select: text; }
 .arcade button, .arcade input { font-family: inherit; }
 .controls { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: 1rem; }
 .touch-controls { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-top: 1rem; }

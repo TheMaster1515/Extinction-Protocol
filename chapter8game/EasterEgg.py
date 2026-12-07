@@ -52,6 +52,8 @@ class Game:
             name: pygame.mixer.Sound(str(ASSETS / "sounds" / f"{name}.mp3"))
             for name in ("blaster", "prize", "destruction")
         }
+        for sound in self.sounds.values():
+            sound.set_volume(0.1)
         self.font_path = str(ASSETS / "font" / "RetroFont.ttf")
         self.fonts = {size: pygame.font.Font(self.font_path, size) for size in (22, 28, 36, 48, 56, 64)}
         self.state = "menu"

@@ -38,33 +38,6 @@ class Game:
     def recallCharacterJob(self, filename):
         return character_data.read_character(filename).get("Job", "Unknown")
 
-    def start(self):
-        if self.chapterz():
-            pass
-        if self.chapterx():
-            pass
-        if self.chapter1():
-            pass
-        if self.chapter2():
-            pass
-        if self.Chapter2Earth():
-            pass
-        if self.Chapter2Moon():
-            pass
-        if self.chapter3():
-            pass
-        if self.chapter4():
-            pass
-        if self.chapter5():
-            pass
-        if self.chapter6():
-            pass
-        if self.chapter7():
-            pass
-        if self.chapter8():
-            pass
-        # Continue with more chapters or game logic
-
     def chapter1(self):
         recalledName, recalledAge, recalledColony = self.recallCharacterData("files/character.txt")
         recalledPerson, recalledShip = self.recallCharacterWork("files/character.txt")
@@ -110,21 +83,20 @@ class Game:
         time.sleep(1)
         print("\nGAME WILL START IN 1...")
         time.sleep(1)
-        print("\n\n\n\n\n\n\n\n\n\n\n\n\n\n*.    .      ..    .* .    .* . .* .*	 .* .*	.** .   .  ..** .   . ..** .   .  .    ..** .   .  .    ...** .")
-        print("\n.* .** .   ..** .   .  .    . .* .*	   ..    .* .    .* . .* .*	 .* .*	.** .   ...** .   .  .    ...** .  ")
-        print("\n.  .* .* ..** .   .  .    ...** .   .  .    .** .   ..** .   ...** .   .  .    ...** .    ...** .    ...** .  ")
-        print("\n	.   .* .*	.   .* .* .* .*	.** .   ..** .   . ..** .   .  .    ..** .   .  .    ...** .    ...** .    ...*")
-        print("\n.** .   .  .    ..** .   . ..** .   .  .      ..** .   . ..** .   .  .    ..** .   .  .    ...** .    ...** . ")
-        print("\n.   .** . .* . .* . .* . .* . .* ...** .   .  .      ..** .   . ..** .   .  .   ..** .   .  .    ...** .     .")
-        print("\n* .    .* . .* . .* . .* ...** .   .  .      ..** .   . ..** .   .  .    ..** .   .  .    ...** .    ...** .  ")
-        print("\n.    .* .    .* . .* . .* . .* .*	   ..    .* .    .* . .* .*	 .* .*	.** .   ...** .   .  .    ...** .    ..")
+        #print("\n\n\n\n\n\n\n\n\n\n\n\n\n\n*.    .      ..    .* .    .* . .* .*	 .* .*	.** .   .  ..** .   . ..** .   .  .    ..** .   .  .    ...** .")
+        #print("\n.* .** .   ..** .   .  .    . .* .*	   ..    .* .    .* . .* .*	 .* .*	.** .   ...** .   .  .    ...** .  ")
+        #print("\n.  .* .* ..** .   .  .    ...** .   .  .    .** .   ..** .   ...** .   .  .    ...** .    ...** .    ...** .  ")
+        #print("\n	.   .* .*	.   .* .* .* .*	.** .   ..** .   . ..** .   .  .    ..** .   .  .    ...** .    ...** .    ...*")
+        #print("\n.** .   .  .    ..** .   . ..** .   .  .      ..** .   . ..** .   .  .    ..** .   .  .    ...** .    ...** . ")
+        #print("\n.   .** . .* . .* . .* . .* . .* ...** .   .  .      ..** .   . ..** .   .  .   ..** .   .  .    ...** .     .")
+        #print("\n* .    .* . .* . .* . .* ...** .   .  .      ..** .   . ..** .   .  .    ..** .   .  .    ...** .    ...** .  ")
+        #print("\n.    .* .    .* . .* . .* . .* .*	   ..    .* .    .* . .* .*	 .* .*	.** .   ...** .   .  .    ...** .    ..")
         print(f"\n\tThis is the beggining of the adventure. Here is a little backstory to your character. You are {recalledAge},")
         print("\nyou are attending college. You are living in the present and there is a huge explosion while you are in class!!")
         print("\nYou run out of class pushing though crowds of people. When you get outside you see that a space ship has entered")
         print("\nthe upper atmosphere!! From here you will have to  take an adventure to find out what is going on!!!")
-        input("\nPress Enter to continue...")
         while True:
-            print("\n\n\n\n**************************************************Chapter 1***************************************************")
+            print("\n\n\n\n*************Chapter 1*************")
             print("\nA large silver concave disk-like ship is hovering over your school, everyones devices are sending Global Security")
             print("\nAlerts, advising the population to seek shelter in-doors \"Everybody please return to your dorms and shelter in")
             print("\nplace\" Your headmaster said while ushering people back in the dorms.")
@@ -156,7 +128,7 @@ class Game:
                 input("\nPress Enter to continue...")
                 break
         while True:
-            print("\n\n\n\n**************************************************Chapter 1***************************************************")
+            print("\n\n\n\n*************Chapter 1*************")
             print("\nYou get to your dorm. The large ship that entered the atmosphere is now hovering outside of your window! You turn on")
             print("\nyour T.V. and all broadcasts are about the ship!! You soon realize that there are multiple ships that are entering the")
             print("\natmosphere all across the globe!!\n\nNow you have to choose what to do next")
@@ -187,7 +159,7 @@ class Game:
                 input("\nPress Enter to continue...")
                 break
         while True:
-            print("\n\n\n\n**************************************************Chapter 1***************************************************")
+            print("\n\n\n\n*************Chapter 1*************")
             print("\nYou run outside the door!! When you get outside the door and the object is just hovering above the ground. Military vehicles")
             print(f"\nstart showing up left and right! One truck come up to you and yells. \"{recalledName} COME WITH ME!!\"")
             print("\nYou have to choose what to do next")
@@ -218,7 +190,7 @@ class Game:
                 input("\nPress Enter to continue...")
                 break
         while True:
-            print("\n\n\n\n**************************************************Chapter 1***************************************************")
+            print("\n\n\n\n*************Chapter 1*************")
             print(f"\nThe soldier tells you \"Don't worry we're going somewhere safe {recalledName}, your family has been move to a secure")
             print("\n\"location\" he looks around and leans in \"The location you're going to is a holding facility for bigger things.\"")
             print("\nHe hands you something its some sort of ticket with a cryptic code on it. Do you want to take it?")
@@ -249,7 +221,7 @@ class Game:
                 input("\nPress Enter to try again...")
                 continue
         while True:
-            print("\n\n\n\n**************************************************Chapter 1***************************************************")
+            print("\n\n\n\n*************Chapter 1*************")
             print("\nWhen you arrive to this camp, get out, and you see a bunch of people your age being led towards a")
             print("\nlong line. The soldier tells you \"Get in line and do what you know is right\". Just as he leaves you hear another")
             print("\nsoldier shout \"GET IN LINE AND DO AS YOU'RE TOLD\" What do you do?")
@@ -280,7 +252,7 @@ class Game:
                 input("\nPress Enter to try again...")
                 continue
         while True:
-            print("\n\n\n\n**************************************************Chapter 1***************************************************")
+            print("\n\n\n\n*************Chapter 1*************")
             print("\n\t ____________________________________________________________________")
             print("\t|                01000001 01101100 01100101 01111000                 |")
             print("\t|                          THE TIME IS NOW                           |")
@@ -321,7 +293,7 @@ class Game:
                 input("\nPress Enter to continue...")
                 break
         while True:
-            print("**************************************************Chapter 1***************************************************")
+            print("*************Chapter 1*************")
             print("\nYou look at the ticket in confusion. Why would they pick me? You think of any reason but try to put it out of your mind.")  # Enter the question here
             print("\nYou are in line and you notice a lot of diffrent people in line. You wonder what it is they are going to do with all")
             print("\nof these people. You get to the desk with a soldier he asks to see your ticket. He says that the code on the ticket")
@@ -359,7 +331,7 @@ class Game:
                 break  # Exit the loop if the input is valid
     
         while True:
-            print ("\n\n\n\n**************************************************Chapter 1***************************************************")
+            print ("\n\n\n\n*************Chapter 1*************")
             print ("\nYou find your friend and ask \"Whats going on?\" he replies \"They rounded up all these people for some military") # Enter the question here
             print ("\nlottery. Once the space ships came in they triggered a protocol that creates a lottery for all the gifted")
             print ("\npeople on earth. We have to wait here until you get your name drawn. Everybody that has had their name drawn")
@@ -399,7 +371,7 @@ class Game:
                 break
             
         while True:
-            print ("\n\n\n\n**************************************************Chapter 1***************************************************")
+            print ("\n\n\n\n*************Chapter 1*************")
             print ("\nAfter learning a little about whats going on here you and your friend decide its best to stick with each other for now.") # Enter the question here
             print ("\nyou decide to wait around a bonfire for further intructions from the soldiers. You notice some people aruging")
             print ("\nthey start shoving eachother and before you know it theres a mob of sweaty brawling people, your friend says")
@@ -443,7 +415,7 @@ class Game:
                 break # Exit the loop if the input is valid
         
         while True:
-            print ("\n\n\n\n**************************************************Chapter 1***************************************************")
+            print ("\n\n\n\n*************Chapter 1*************")
             print ("\nAfter everyone settles down, theres a lot less people now, you've been herded into a large auditorium.") 
             print ("\nA soldier comes onto the stage. \"I know you are scared\" the crowd agrees \"I know you are tired, but this is not just")
             print ("\nabout us individuals, it is about our planet, these inturders only want one thing! Our Destruction and I say \"WE")
@@ -479,7 +451,7 @@ class Game:
                 continue
             break # Exit the loop if the input is valid
         while True:
-            print ("\n\n\n\n**************************************************Chapter 1***************************************************")
+            print ("\n\n\n\n*************Chapter 1*************")
             print ("\nThere is an important message from the future and you hear \"The aliens have come back from the future to give") # Enter the question here
             print ("\nus a message. There is an alien race from the future that plans to destroy earth! They are here to warn us about")
             print ("\nthis invasion of the species called The Tau Ceties.\" You hear about this new race from the future called The")
@@ -518,7 +490,7 @@ class Game:
             break # Exit the loop if the input is valid
         
         while True:
-            print ("\n\n\n\n**************************************************Chapter 1***************************************************")
+            print ("\n\n\n\n*************Chapter 1*************")
             print ("\nYou just heard why The Polarian's are here. You are shocked you think about why they chose you? Why did they need") # Enter the question here
             print ("\nyou? You think to yourself how long do we have? Will we be ready? What kind of tech are we getting? Just as all this")
             print ("\nis racing through your head you realize you dont have much time before you have to report. What do you do next?")

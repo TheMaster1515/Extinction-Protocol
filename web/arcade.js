@@ -22,7 +22,12 @@ const arcade = (() => {
     sounds[name] = new Audio("/arcade/sounds/" + name + ".mp3");
   }
   sounds.arcade.loop = true;
-  sounds.arcade.volume = 0.02;
+  const MUSIC_VOLUME = 0.02;
+  const EFFECT_VOLUME = 0.1;
+  let audioContext = null;
+  let musicRouted = false;
+  const effectBuffers = {};
+  const effectLoading = {};
   const keys = new Set();
   let active = false;
   let playing = false;
@@ -44,9 +49,66 @@ const arcade = (() => {
   let enemyShots;
   let highScores = [];
 
+  function getAudioContext() {
+    const Context = window.AudioContext || window.webkitAudioContext;
+    if (!Context) return null;
+    try {
+      audioContext = audioContext || new Context();
+      if (audioContext.state === "suspended") audioContext.resume();
+      return audioContext;
+    } catch (error) {
+      return null;
+    }
+  }
+
+  // Effects are decoded once so they play instantly; phones also ignore audio.volume,
+  // so volume is applied through Web Audio gain nodes when available.
+  function loadEffects() {
+    const context = getAudioContext();
+    if (!context) return;
+    for (const name of ["blaster", "prize", "destruction"]) {
+      if (effectBuffers[name] || effectLoading[name]) continue;
+      effectLoading[name] = true;
+      fetch("/arcade/sounds/" + name + ".mp3")
+        .then(response => response.arrayBuffer())
+        .then(data => new Promise((resolve, reject) => context.decodeAudioData(data, resolve, reject)))
+        .then(buffer => { effectBuffers[name] = buffer; })
+        .catch(() => { effectLoading[name] = false; });
+    }
+  }
+
+  function playMusic() {
+    const context = getAudioContext();
+    if (context && !musicRouted) {
+      try {
+        const gain = context.createGain();
+        gain.gain.value = MUSIC_VOLUME;
+        context.createMediaElementSource(sounds.arcade).connect(gain);
+        gain.connect(context.destination);
+        sounds.arcade.volume = 1;
+        musicRouted = true;
+      } catch (error) {
+        sounds.arcade.volume = MUSIC_VOLUME;
+      }
+    } else if (!context) {
+      sounds.arcade.volume = MUSIC_VOLUME;
+    }
+    return sounds.arcade.play();
+  }
+
   function sound(name) {
+    if (audioContext && effectBuffers[name]) {
+      const source = audioContext.createBufferSource();
+      const gain = audioContext.createGain();
+      source.buffer = effectBuffers[name];
+      gain.gain.value = EFFECT_VOLUME;
+      source.connect(gain);
+      gain.connect(audioContext.destination);
+      source.start(0);
+      return;
+    }
     const audio = sounds[name].cloneNode();
-    audio.volume = 0.1;
+    audio.volume = EFFECT_VOLUME;
     audio.play().catch(() => {});
   }
 
@@ -270,6 +332,7 @@ const arcade = (() => {
 
   function begin() {
     if (!active) return;
+    loadEffects();
     player = {x: 437, y: 400, w: 125, h: 125};
     objects = [];
     shots = [];
@@ -293,7 +356,7 @@ const arcade = (() => {
     pause.textContent = "Pause";
     status.textContent = "Good luck!";
     sounds.arcade.currentTime = 0;
-    sounds.arcade.play().catch(() => {
+    playMusic().catch(() => {
       status.textContent = "Good luck! Audio is unavailable in this browser.";
     });
     frame = requestAnimationFrame(tick);
@@ -319,7 +382,7 @@ const arcade = (() => {
       pausedDuration += performance.now() - pausedAt;
       pause.textContent = "Pause";
       status.textContent = "Good luck!";
-      sounds.arcade.play().catch(() => {
+      playMusic().catch(() => {
         if (active && playing && !paused) status.textContent = "Good luck! Audio is unavailable in this browser.";
       });
       frame = requestAnimationFrame(tick);

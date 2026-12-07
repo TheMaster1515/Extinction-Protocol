@@ -6,7 +6,7 @@ const path = require("node:path");
 const test = require("node:test");
 const vm = require("node:vm");
 
-function browser(storage = new Map(), failWrites = false, events = [{type: "finished"}]) {
+function browser(storage = new Map(), failWrites = false, events = [{type: "finished"}], search = "") {
   const elements = new Map();
   const requests = [];
   const sandbox = {
@@ -48,9 +48,10 @@ function browser(storage = new Map(), failWrites = false, events = [{type: "fini
         json: async () => url === "/api/events" ? {events} : {}
       };
     },
-    window: {matchMedia: () => ({matches: false})},
-    arcade: {reset() {}, close() {}, open() {}},
+    window: {location: {search}, matchMedia: () => ({matches: Boolean(sandbox.touch)})},
+    arcade: {reset() {}, close() {}, open() { sandbox.arcadeOpened = true; }},
     setTimeout,
+    URLSearchParams,
     confirm: () => true
   };
   vm.createContext(sandbox);
@@ -184,4 +185,27 @@ test("a failed answer can be retried without losing focus or text", async () => 
   assert.equal(tab.sandbox.document.activeElement, answer);
   assert.equal(tab.elements.get("submit-answer").disabled, false);
   assert.match(tab.elements.get("error").textContent, /Connection failed/);
+});
+
+test("?chapter8 opens the arcade directly and returns to the welcome screen", async () => {
+  const tab = browser(new Map(), false, [], "?chapter8");
+  assert.equal(tab.sandbox.arcadeOpened, true);
+  assert.equal(tab.elements.get("welcome").hidden, true);
+  assert.equal(tab.elements.get("arcade").hidden, false);
+  await tab.elements.get("arcade-finish").handlers.click();
+  assert.equal(tab.elements.get("welcome").hidden, false);
+  assert.equal(tab.elements.get("arcade").hidden, true);
+  assert.equal(tab.requests.length, 0);
+});
+
+test("the prompt is the last line of the story text and is not repeated", async () => {
+  const tab = browser(new Map(), false, [{type: "input", prompt: "\nPress Enter to continue..."}]);
+  const appended = [];
+  tab.sandbox.document.getElementById("output").append = node => appended.push(node);
+  await tab.elements.get("start").handlers.click();
+  await new Promise(resolve => setImmediate(resolve));
+  vm.runInContext("running = false", tab.sandbox);
+  assert.deepEqual(appended, ["\nPress Enter to continue..."]);
+  await tab.elements.get("input-form").handlers.submit({preventDefault() {}});
+  assert.deepEqual(appended, ["\nPress Enter to continue...", "\n"]);
 });
