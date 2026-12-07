@@ -17,7 +17,7 @@ def pause(seconds):
 
 def chapterx():
     while True:
-        print("\n\n\n\n" + "*" * 120)
+        print("\n\n\n\n*********Chapter Select*********")
         print("\nChoose which chapter to start on")
         print("\nChoose from the following choices:")
         print("\n\t1.Chapter 1")
