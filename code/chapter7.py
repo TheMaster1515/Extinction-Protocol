@@ -98,31 +98,17 @@ class Game:
         else:
             print("Error: Could not open or find the image.")
 
-        print("\n\n\n\n\n\n\n\n\n\n\n\n\n_________________________________________________________________________")
-        print("               _-o#&&*''''?d:>b\\_")
-        print("          _o/`''  '', , dMF9MMMMMHo_")
-        print("       .o&#'        `MbHMMMMMMMMMMMHo.")
-        print("     .o\"\" '         vodM*$&&HMMMMMMMMMM?.")
-        print("    ,'              $M&ood,~'`(&##MMMMMMH")
-        print("   /               ,MMMMMMM#b?#bobMMMMHMMML")
-        print("  &              ?MMMMMMMMMMMMMMMMM7MMM$R*Hk")
-        print(" ?$.            :MMMMMMMMMMMMMMMMMMM/HMMM|`*L")
-        print("|               |MMMMMMMMMMMMMMMMMMMMbMH'   T,")
-        print("$H#:            `*MMMMMMMMMMMMMMMMMMMMb#}'  `?")
-        print("]MMH#             \"\"*\"\"\"\"*#MMMMMMMMMMMMM'    -")
-        print("MMMMMb_                   |MMMMMMMMMMMP'     :")
-        print("HMMMMMMMHo                 `MMMMMMMMMT       .")
-        print("?MMMMMMMMP                  9MMMMMMMM}       -")
-        print("-?MMMMMMM                  |MMMMMMMMM?,d-    '")
-        print(" :|MMMMMM-                 `MMMMMMMT .M|.   :")
-        print("  .9MMM[                    &MMMMM*' `'    .")
-        print("   :9MMk                    `MMM# - ")
-        print("     &M}                     `          .-")
-        print("      `&.                             .")
-        print("        `~,   .                     ./")
-        print("            . _                  .-")
-        print("              '`--._,dd###pp=\"\"'")
-        print("_________________________________________________________________________")
+
+        print("\n\n\n\n\n\n\n\n\n\n\n\n\n")
+        print("         ,MMM8&&&.")
+        print("    _...MMMMM88&&&&..._")
+        print(" .::'''MMMMM88&&&&&&'''::.")
+        print("::     MMMMM88&&&&&&     ::")
+        print("'::....MMMMM88&&&&&&....::'")
+        print("   `''''MMMMM88&&&&''''`")
+        print("         'MMM8&&&'")
+
+
         input("\n\n\n\n\nPress Enter to continue... ")
 
         while True:

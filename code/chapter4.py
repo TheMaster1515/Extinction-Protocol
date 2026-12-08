@@ -53,6 +53,7 @@ class Game:
 
     def recallCharacterJob(self, filename):
         return character_data.read_character(filename).get("Job", "Unknown")
+
     def chapter4(self):
         recalledName, recalledAge, recalledColony = self.recallCharacterData("files/character.txt")
         recalledPerson, recalledShip = self.recallCharacterWork("files/character.txt")
