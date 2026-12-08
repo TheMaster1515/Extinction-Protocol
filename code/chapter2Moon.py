@@ -82,7 +82,7 @@ class Game:
         while True:
             print("\n\n\n\n***********Chapter 2***********")
             print(f"\nYou arrive to a facility on the Dark side of the Moon and you check in with the person at the desk and he asks you")
-            print(f"\n\"Do you have your ticket?\" You pull out your ticket and he scans it and tells you \"{recalledName} that code")
+            print(f"\n\"Do you have your ticket?\" You pull out your ticket and he scans it and tells you \"{recalledName}\" that code")
             print("\nwill unlock at the end of your enlistment\" Go to door number 4. Now you have to choose what to do next.")
             print("\n\t1.Run back to the shuttle")
             print("\n\t2.Say yes sir")
