@@ -330,7 +330,6 @@ class Game:
                 print("\nPress Enter to try again...")
                 input()
                 continue
-                break  # Exit the loop if the input is valid
     
         while True:
             print("\n\n\n\n***********Chapter 1***********")
