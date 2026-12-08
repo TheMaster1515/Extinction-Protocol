@@ -2,6 +2,7 @@ import cv2
 import time
 import chapter4
 import character_data
+from wrap_print import print
 
 def drawEasterEgg3():
     print("\n             01010010 				\n")
@@ -151,17 +152,21 @@ class Game:
         print("\n________________________________________________________________________________________________________________________")
         input("\nPress Enter to continue... ")
         print("\n\n\n\n***********Chapter 3*********")
-        print(f"\nYou have arrived at your ship {recalledShip}. Once you get to your ship there is a broadcast over all channels.")
-        print("\nYou see the leader of the ISA on the screen talking in a press conference. He says \"Hello new recruits! Welcome to")
-        print("\nthe ISA. You guys probably are wondering what is going on? This all seemed very rushed and last minute but, here")
-        print("\nis an explination. The ISA has been around since the Apollo missions and its sole purpose is to save the world in")
-        print("\nthe event that there is an alien invasion and you guessed it, there is an alien invasion. The Polarians have come")
-        print("\nfrom the future to warn us about an impendeing invasion. The Tau Ceties are going to come to earth in the near future")
-        print("\nto destroy the world. We must stop them!! We have all sorts of tech that is more advanced than anything you have seen.")
-        print("\nWe have faster than light drives FTL for short, quantum computers, energy beams, artificial gravity, and much more!")
-        print("\nWe have got a lot more designs from The Polarians to put into production. Our plan is daring! We are going to take it")
-        print("\nstraight to the enemy home world! We will travel at 24x the speed of light to make the 12 light year journey in 6 months")
-        print("\nNow what would you like to do?\"")
+        print(f"\nYou have arrived at your ship {recalledShip}. Once you get to your ship there is a broadcast "
+              "over all channels.")
+        print("\nYou see the leader of the ISA on the screen talking in a press conference. He says \"Hello new "
+              "recruits! Welcome to the ISA. You guys probably are wondering what is going on? This all seemed "
+              "very rushed and last minute but, here is an explination. The ISA has been around since the Apollo "
+              "missions and its sole purpose is to save the world in the event that there is an alien invasion "
+              "and you guessed it, there is an alien invasion. The Polarians have come from the future to warn "
+              "us about an impendeing invasion. The Tau Ceties are going to come to earth in the near future to "
+              "destroy the world. We must stop them!! We have all sorts of tech that is more advanced than "
+              "anything you have seen.")
+        print("\nWe have faster than light drives FTL for short, quantum computers, energy beams, artificial "
+              "gravity, and much more!")
+        print("\nWe have got a lot more designs from The Polarians to put into production. Our plan is daring! "
+              "We are going to take it straight to the enemy home world! We will travel at 24x the speed of "
+              "light to make the 12 light year journey in 6 months Now what would you like to do?\"")
         while True:
             print("\n\t1.Go on this journey")
             print("\n\t2.Go home")
@@ -177,19 +182,20 @@ class Game:
                 print("\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n")
                 continue
             if success == 1:
-                print("\nYou chose to start the long journey to The Tau Ceties's home world. Stopping by every single forward operating base")
-                print("\nthat they have and destroying them!")
+                print("\nYou chose to start the long journey to The Tau Ceties's home world. Stopping by every "
+                      "single forward operating base that they have and destroying them!")
                 input("\nPress Enter to continue...")
                 break
             elif success == 2:
-                print(f"\nYou chose to go home. You try to find an escape ship in your ship {recalledShip} . But you are having a hard")
-                print("\ntime finding an escape ship. While looking around a soldier spots you and asks what your doing. You tell him and he")
-                print("\nthrows you in the brig.")
+                print(f"\nYou chose to go home. You try to find an escape ship in your ship {recalledShip} . But "
+                      "you are having a hard time finding an escape ship. While looking around a soldier spots "
+                      "you and asks what your doing. You tell him and he throws you in the brig.")
                 input("\nPress Enter to try again...")
                 continue
             elif success == 3:
-                print("\nYou choose to try and find another ship. You talk with your commander but he says that this is the ship you were assigned")
-                print("\nand you can not switch. He questions your loyalty and throws you in the brig for deserting.")
+                print("\nYou choose to try and find another ship. You talk with your commander but he says that "
+                      "this is the ship you were assigned and you can not switch. He questions your loyalty and "
+                      "throws you in the brig for deserting.")
                 input("\nPress Enter to try again...")
                 continue
             elif success == 4:
@@ -199,10 +205,11 @@ class Game:
                 input("\n\nPress Enter to Continue...")
         while True:
             print("\n\n\n\n***********Chapter 3*********")
-            print("\nYou have started your journey to Tau Ceti to destroy the Tau Ceit's but on your way you have to stop and get fuel. They")
-            print("\nmake an announcement \"Prepare for landing\" You are wondering where you are landing!! You look out the window and see a")
-            print("\nmoon like object covered in ice but you see this small base that has the words ISA on it. You ask your friend")
-            print(f"\nwhere are we? {recalledPerson} says \"We are on Europa!!!\" What do you want to do?")
+            print(f"\nYou have started your journey to Tau Ceti to destroy the Tau Ceit's but on your way you "
+                  "have to stop and get fuel. They make an announcement \"Prepare for landing\" You are "
+                  "wondering where you are landing!! You look out the window and see a moon like object covered "
+                  "in ice but you see this small base that has the words ISA on it. You ask your friend where "
+                  f"are we? {recalledPerson} says \"We are on Europa!!!\" What do you want to do?")
             print("\n\t1.Land on Europa")
             print("\n\t2.Check for enemy")
             print("\n\t3.Try to assist with the landing")
@@ -217,30 +224,34 @@ class Game:
                 print("\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n")
                 continue
             if success == 1:
-                print(f"\nYou chose to land on Europa. You land on Europa safetly and exit your ship {recalledShip} and go out")
-                print("\nto the base on Europa. The base is very large and there are other ships that landed there to refuel. You go inside")
-                print("\nthe base's hanger and see that the hanger is full of drones! You wonder why they have so many drones on")
+                print(f"\nYou chose to land on Europa. You land on Europa safetly and exit your ship "
+                      f"{recalledShip} and go out to the base on Europa. The base is very large and there are "
+                      "other ships that landed there to refuel. You go inside the base's hanger and see that "
+                      "the hanger is full of drones! You wonder why they have so many drones on")
                 print("\nEuropa.")
                 input("\nPress Enter to continue...")
                 break
             elif success == 2:
-                print("\nYou check for enemy and see a fighter circling the base. You go to the bridge and let them know. The captian")
-                print("\nyells \"SET CONDITION RED!!!!\" You go after the enemy fighter and they resemble something from Battlestar")
-                print("\nGalactia. The enemy banks turning to the ship and fires!! The ship blows up and you die.")
+                print("\nYou check for enemy and see a fighter circling the base. You go to the bridge and let "
+                      "them know. The captian yells \"SET CONDITION RED!!!!\" You go after the enemy fighter and "
+                      "they resemble something from Battlestar Galactia. The enemy banks turning to the ship and "
+                      "fires!! The ship blows up and you die.")
                 input("\nPress Enter to try again...")
                 continue
             elif success == 3:
-                print(f"\nYou chose to try and help land the ship. You go up to the bridge and request to help landing. A soldier")
-                print(f"\nsays \"Your job is {recalledJob} so take your station!\" You take your station and try to help.")
-                print("\nWhen you are trying to land the ship starts falling very fast!! You ask what you should do? Nobody")
-                print("\nanswers. The ship crashes in the base and blows up.")
+                print(f"\nYou chose to try and help land the ship. You go up to the bridge and request to help "
+                      f"landing. A soldier says \"Your job is {recalledJob} so take your station!\" You take "
+                      "your station and try to help.")
+                print("\nWhen you are trying to land the ship starts falling very fast!! You ask what you should "
+                      "do? Nobody answers. The ship crashes in the base and blows up.")
                 input("\nPress Enter to try again...")
                 continue
         while True:
             print("\n\n\n\n***********Chapter 3***********")
-            print(f"\nYou are in the hanger and you ask your friend \"Hey {recalledPerson} why do they have so many drones?\" He")
-            print("\nreplies with \"They have been preparing for a battle like this for decades!\" You realize that this war just got")
-            print("\nvery real. You get a little scared knowing if you fail the world with be destroyed. Now what do you want to do?")
+            print(f"\nYou are in the hanger and you ask your friend \"Hey {recalledPerson} why do they have so "
+                  "many drones?\" He replies with \"They have been preparing for a battle like this for "
+                  "decades!\" You realize that this war just got very real. You get a little scared knowing if "
+                  "you fail the world with be destroyed. Now what do you want to do?")
             print("\n\t1.See if you can stay on Europa")
             print("\n\t2.Try to hide on a ship back to earth")
             print("\n\t3.Continue with mission")
@@ -255,29 +266,31 @@ class Game:
                 print("\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n")
                 continue
             if success == 1:
-                print(f"\nYou try to see if you can stay on Europa. You ask a the captian \"Can I just stay on Europa?\" He states")
-                print(f"\n{recalledName} you want to stay here? You have to join us in the battle or we may not win! If you stay here")
-                print("\nthe world may be destoyed\" One year passes on Europa and the Tau Ceties show up! They go strait for Earth. You")
-                print("\nwatch a video feed of the world being destroyed!! You deeply regret staying on Europa.")
+                print(f"\nYou try to see if you can stay on Europa. You ask a the captian \"Can I just stay on "
+                      f"Europa?\" He states {recalledName} you want to stay here? You have to join us in the "
+                      "battle or we may not win! If you stay here the world may be destoyed\" One year passes "
+                      "on Europa and the Tau Ceties show up! They go strait for Earth. You watch a video feed "
+                      "of the world being destroyed!! You deeply regret staying on Europa.")
                 input("\nPress Enter to try again...")
                 continue
             elif success == 2:
-                print("\nYou try to hide on a ship that is going back to Earth. You end up getting on a ship and making your way")
-                print("\nback to Earth. Mid flight they realize that you should have been going to Tau Ceti. They label you as")
-                print("\na deserter and you are court martialed.")
+                print("\nYou try to hide on a ship that is going back to Earth. You end up getting on a ship and "
+                      "making your way back to Earth. Mid flight they realize that you should have been going to "
+                      "Tau Ceti. They label you as a deserter and you are court martialed.")
                 input("\nPress Enter to try again...")
                 continue
             elif success == 3:
-                print("\nYou choose to continue with the mission. You guys finish up refueling and take off of Europa fully")
-                print("\nstocked and ready to go! Now you are on your way to Tau Ceti!!")
+                print("\nYou choose to continue with the mission. You guys finish up refueling and take off of "
+                      "Europa fully stocked and ready to go! Now you are on your way to Tau Ceti!!")
                 input("\nPress Enter to continue...")
                 break
         while True:
             print("\n\n\n\n***********Chapter 3***********")
-            print(f"\nYou and {recalledPerson} are on your ship {recalledShip} and you guys are starting to get a routine")
-            print("\ndown. You get up in the morning and excerise, get ready for the day, get breakfast, and then start your shift for the")
-            print("\nday. When you get done you usually spend time gaming and making new games. You look out your window and see the Oort")
-            print("\nCloud!! You realize that you are the farthest person ever to go this far from Earth. What should you do?")
+            print(f"\nYou and {recalledPerson} are on your ship {recalledShip} and you guys are starting to get "
+                  "a routine down. You get up in the morning and excerise, get ready for the day, get "
+                  "breakfast, and then start your shift for the day. When you get done you usually spend time "
+                  "gaming and making new games. You look out your window and see the Oort Cloud!! You realize "
+                  "that you are the farthest person ever to go this far from Earth. What should you do?")
             print("\n\t1.Stop and explore")
             print("\n\t2.Continue with the mission")
             print("\n\t3.Find a ship fully stocked with drones and fight alone")
@@ -292,26 +305,28 @@ class Game:
                 print("\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n")
                 continue
             if success == 1:
-                print("\nYou stop and explore the Oort Cloud. Nobody has ever seen this before! As you explore you see an object out")
-                print("\nthere. You scan it and realize that you just found an object bigger than Pluto! You wonder what else")
-                print("\ncould be out there!")
+                print("\nYou stop and explore the Oort Cloud. Nobody has ever seen this before! As you explore "
+                      "you see an object out there. You scan it and realize that you just found an object bigger "
+                      "than Pluto! You wonder what else could be out there!")
                 input("\nPress Enter to continue...")
                 continue
             elif success == 2:
-                print("\nYou continue with your mission and make the ship ready for 24x the speed of light!! As the view gets darker")
-                print("\nyou see a bright light forming outside and then the starts started to move really fast!! You realize that you")
-                print("\njust broke light speed!")
+                print("\nYou continue with your mission and make the ship ready for 24x the speed of light!! As "
+                      "the view gets darker you see a bright light forming outside and then the starts started "
+                      "to move really fast!! You realize that you just broke light speed!")
                 input("\nPress Enter to continue...")
                 break
             elif success == 3:
-                print("\nYou try to take a ship and go alone. You go to the hanger and find a mid size ship that is full fuel and full")
-                print("\nof drones!! You jump in the ship and take it out of the ship alone. You speed off and then engage the")
-                print("\nFTL. You see a bright light and then you suddenly explode!!")
+                print("\nYou try to take a ship and go alone. You go to the hanger and find a mid size ship that "
+                      "is full fuel and full of drones!! You jump in the ship and take it out of the ship alone. "
+                      "You speed off and then engage the FTL. You see a bright light and then you suddenly "
+                      "explode!!")
                 input("\nPress Enter to try again...")
                 continue
             print("\n\n\n\n***********Chapter 3***********")
-            print("\nYou leave the solar system at 24x the speed of light! As you leave you reflect on your life and realize")
-            print("\nyou may not come back from this. You remind yourself that you need to stay strong to help the world.")
+            print("\nYou leave the solar system at 24x the speed of light! As you leave you reflect on your life "
+                  "and realize you may not come back from this. You remind yourself that you need to stay strong "
+                  "to help the world.")
             print("\nPress Enter to continue to Chapter 4...")
             input()
 

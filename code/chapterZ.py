@@ -2,6 +2,7 @@
 import time
 import chapterX
 import character_data
+from wrap_print import print
 
 
 

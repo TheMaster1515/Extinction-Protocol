@@ -11,6 +11,7 @@ import chapter5
 import chapter6
 import chapter7
 import chapter8
+from wrap_print import print
 
 def pause(seconds):
     time.sleep(seconds)

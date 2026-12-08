@@ -3,6 +3,7 @@ import time
 import chapter2Earth
 import chapter2Moon
 import character_data
+from wrap_print import print
 
 
 def save_job(job):
@@ -141,7 +142,7 @@ class Game:
         input("\nPress Enter to continue...")
         while True:
             print("\n\n\n\n***********Chapter 2***********")
-            print(f"\nYou are at MEPS and you and your friend get separated. They are doing all sorts of checks on you.")  # Enter the question here
+            print(f"\nYou are at MEPS and you and your friend get separated. They are doing all sorts of checks on you.")
             print("\nNow you are just about done and you wonder what job will they have you doing?")
             print(f"\nThey state you are from {recalledColony} so these are your choices of jobs.")
             print("\n\t1.Pilot")                                      #choice 13
@@ -157,32 +158,36 @@ class Game:
                 time.sleep(3)
                 continue
             if success == 1:
-                print(f"\nCongrats on picking your job Pilot! Now that you have picked your job {recalledName} and now you have to ")  # Enter answer 1 here
-                print("\ngo through basic training and be evaluated to see what is the best fit.")
+                print(f"\nCongrats on picking your job Pilot! Now that you have picked your job {recalledName} "
+                      "and now you have to go through basic training and be evaluated to see what is the best "
+                      "fit.")
                 print("\nPress Enter to continue...")
                 characterJob = "Pilot"
                 save_job(characterJob)
                 input()
                 self.Chapter2Moon()
             elif success == 2:
-                print(f"\nCongrats on picking your job Commander! Now that you have picked your job {recalledName} and now you have to ")  # Enter answer 1 here
-                print("\ngo through basic training and be evaluated to see what is the best fit.")
+                print(f"\nCongrats on picking your job Commander! Now that you have picked your job "
+                      f"{recalledName} and now you have to go through basic training and be evaluated to see "
+                      "what is the best fit.")
                 print("\nPress Enter to continue...")
                 characterJob = "Commander"
                 save_job(characterJob)
                 input()
                 self.Chapter2Moon()
             elif success == 3:
-                print(f"\nCongrats on picking your job Recon! Now that you have picked your job {recalledName} and now you have to ")  # Enter answer 1 here
-                print("\ngo through basic training and be evaluated to see what is the best fit.")
+                print(f"\nCongrats on picking your job Recon! Now that you have picked your job {recalledName} "
+                      "and now you have to go through basic training and be evaluated to see what is the best "
+                      "fit.")
                 print("\nPress Enter to continue...")
                 characterJob = "Recon"
                 save_job(characterJob)
                 input()
                 self.Chapter2Earth()
             elif success == 4:
-                print(f"\nCongrats on picking your job Engineer! Now that you have picked your job {recalledName} and now you have to ")  # Enter answer 1 here
-                print("\ngo through basic training and be evaluated to see what is the best fit.")
+                print(f"\nCongrats on picking your job Engineer! Now that you have picked your job "
+                      f"{recalledName} and now you have to go through basic training and be evaluated to see "
+                      "what is the best fit.")
                 print("\nPress Enter to continue...")
                 characterJob = "Engineer"
                 save_job(characterJob)

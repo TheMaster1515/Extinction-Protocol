@@ -1,6 +1,7 @@
 import time
 import subprocess
 import chapterX
+from wrap_print import print
 
 
 def unlock_chapter8():

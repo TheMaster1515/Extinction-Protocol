@@ -1,6 +1,7 @@
 import time
 import character_data
 import chapter3
+from wrap_print import print
 
 def drawEasterEggEarth():
     print("\n                       01001001 					\n")
@@ -48,12 +49,14 @@ class Game:
         recalledJob = self.recallCharacterJob("files/character.txt")
         while True:
             print("\n\n\n\n***********Chapter 2***********")
-            print(f"\nNow that you have choosen your job you will have to go through basic training. Some soldiers come over and tell you")
-            print(f"\n\"Hey {recalledName} come over here to get in processed.\" You walk over to a soldier that escorts you into a")
-            print("\nshuttle. There are about a dozen other recruits there. You look out the window as you fly away. You see the ground")
-            print(f"\nmove away very fast! You race over {recalledColony} really fast! Then you land in the middle of nowhere and")
-            print("\nthe ground opens up. You land inside of an underground bunker!. The soldier stands up and says \"Okay you guys just")
-            print("\nlanded to our ISA secret facility. This is whwere you will be trained.\" What do you do?")
+            print(f"\nNow that you have choosen your job you will have to go through basic training. Some "
+                  f"soldiers come over and tell you \"Hey {recalledName} come over here to get in processed.\" "
+                  "You walk over to a soldier that escorts you into a shuttle. There are about a dozen other "
+                  "recruits there. You look out the window as you fly away. You see the ground move away very "
+                  f"fast! You race over {recalledColony} really fast! Then you land in the middle of nowhere and "
+                  "the ground opens up. You land inside of an underground bunker!. The soldier stands up and "
+                  "says \"Okay you guys just landed to our ISA secret facility. This is whwere you will be "
+                  "trained.\" What do you do?")
             print("\n\t1.Get off the shuttle")
             print("\n\t2.Scream and yell")
             print("\n\t3.Try to get off the shuttle")
@@ -67,28 +70,32 @@ class Game:
                 print("\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n")
                 continue
             if success == 1:
-                print("\nYou have chosen to get off the shuttle. You exit the shuttle with everybody else and the soldier escorts you to a")
-                print("\ndesk. The soldier at the desk asks \"Let me scan your ticket. The code on your ticket will unlock when you are done")
-                print("\nwith your enlistement.\"")
+                print("\nYou have chosen to get off the shuttle. You exit the shuttle with everybody else and "
+                      "the soldier escorts you to a desk. The soldier at the desk asks \"Let me scan your "
+                      "ticket. The code on your ticket will unlock when you are done with your enlistement.\"")
                 input("\nPress Enter to continue...")
                 break
             elif success == 2:
-                print("\nYou chose to yell and scream. You yell and scream \"GET ME OFF OF HERE!!!!\" A soldier comes over and restrains you.")
+                print("\nYou chose to yell and scream. You yell and scream \"GET ME OFF OF HERE!!!!\" A soldier "
+                      "comes over and restrains you.")
                 print("\nThey end up taking you to a cell.")
                 input("\nPress Enter to try again...")
                 continue
             elif success == 3:
-                print("\nYou have choosen to try and get off the shuttle. A soldier sees you and comes over to restrain you. He hits you over the head")
-                print("\nand you wake up in a cell.")
+                print("\nYou have choosen to try and get off the shuttle. A soldier sees you and comes over to "
+                      "restrain you. He hits you over the head and you wake up in a cell.")
                 input("\nPress Enter to try again...")
                 continue
         while True:
             print("\n\n\n\n***********Chapter 2***********")
-            print(f"\nYou choose {recalledJob}. Congrats!! You have just made a major decision that will choose the path of your life.")
-            print("\nYou enter a very large room with multiple doors. A soldier at the desk says \"Go to door number 4\" You go over to")
-            print(f"\ndoor number 4 and you find yourself in a room filled with bunks. Somebody asks you \"Hey are you from {recalledColony}?\"")
-            print(f"\nYou reply \"Yes I am are you from {recalledColony}?\" He replies with yes. You are curious on why everybody")
-            print("\nfrom your colony is in the same room. You realize this is very real and get scared. What do you do?")
+            print(f"\nYou choose {recalledJob}. Congrats!! You have just made a major decision that will choose "
+                  "the path of your life.")
+            print(f"\nYou enter a very large room with multiple doors. A soldier at the desk says \"Go to door "
+                  "number 4\" You go over to door number 4 and you find yourself in a room filled with bunks. "
+                  f"Somebody asks you \"Hey are you from {recalledColony}?\"")
+            print(f"\nYou reply \"Yes I am are you from {recalledColony}?\" He replies with yes. You are curious "
+                  "on why everybody from your colony is in the same room. You realize this is very real and get "
+                  "scared. What do you do?")
             print("\n\t1.Try to talk to somebody")
             print("\n\t2.Run out the room")
             print("\n\t3.Keep to yourself")
@@ -102,18 +109,20 @@ class Game:
                 print("\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n")
                 continue
             if success == 1:
-                print("\nYou choose to try and talk to somebody. You go find a soldier and talk with him. You express your concerns and he")
-                print("\nsays \"Hey I know this is a big change but you must do this for the world.\"")
+                print("\nYou choose to try and talk to somebody. You go find a soldier and talk with him. You "
+                      "express your concerns and he says \"Hey I know this is a big change but you must do this "
+                      "for the world.\"")
                 input("\nPress Enter to continue...")
                 break
             elif success == 2:
-                print("\nYou choose to run out of the room. You push the guy who was talking to you and run out the door. A soldier stops you")
-                print("\nand restrains you. Anoher soldier comes by and throws you in a cell.")
+                print("\nYou choose to run out of the room. You push the guy who was talking to you and run out "
+                      "the door. A soldier stops you and restrains you. Anoher soldier comes by and throws you "
+                      "in a cell.")
                 input("\nPress Enter to try again...")
                 continue
             elif success == 3:
-                print("\nYou choose to keep to yourself. You go find your bunk and look at everything. You see a bunk that is made and a")
-                print("\nfoot locker at the foot of the bed.")
+                print("\nYou choose to keep to yourself. You go find your bunk and look at everything. You see a "
+                      "bunk that is made and a foot locker at the foot of the bed.")
                 input("\nPress Enter to continue...")
                 break
         while True:
@@ -146,8 +155,9 @@ class Game:
                 continue
         while True:
             print("\n\n\n\n***********Chapter 2***********")
-            print("\nYou leave the room and are filed into a line where a soldier says \"You are here for basic training along with all")
-            print("\nthe other training you have had you will recieve special training. Please pick from the following options for your")
+            print("\nYou leave the room and are filed into a line where a soldier says \"You are here for basic "
+                  "training along with all the other training you have had you will recieve special training. "
+                  "Please pick from the following options for your")
             print("\ntraining.\"")
             print("\n\t1.Work on a warp drive")
             print("\n\t2.Create gravity")
@@ -162,29 +172,34 @@ class Game:
                 print("\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n")
                 continue
             if success == 1:
-                print("\nYou chose how to work on a warp drive. The soldier then files you into a classroom with a huge engine in it! You")
-                print("\nare amazing on the fact you are looking at a real warp drive!! They give you a huge handbook filled with all sorts of")
-                print("\ntechinal information. You learn all you can then they sit you in a classroom to take a test. You take this long")
-                print("\nmultiple choice test about warp drives. The scores come back and you passed!! They take you over to the warp drive")
-                print("\nand show you how it all works in real life. You learn all you can and feel ready to do anything with a warp engine.")
+                print("\nYou chose how to work on a warp drive. The soldier then files you into a classroom with "
+                      "a huge engine in it! You are amazing on the fact you are looking at a real warp drive!! "
+                      "They give you a huge handbook filled with all sorts of techinal information. You learn "
+                      "all you can then they sit you in a classroom to take a test. You take this long multiple "
+                      "choice test about warp drives. The scores come back and you passed!! They take you over "
+                      "to the warp drive and show you how it all works in real life. You learn all you can and "
+                      "feel ready to do anything with a warp engine.")
                 input("\nPress Enter to continue...")
                 break
             elif success == 2:
-                print("\nYou chose how to make gravity. The soldier then files you into a classroom with a mock bridge in it. You are very")
-                print("\ncurious on how you are going to create gravity!! They sit you down at a desk and throw a big manual on the desk for")
-                print("\nyou to study. You study all you can about gravity. Then there is a test that they ask everybody to take. It is a")
-                print("\nvery long multiple choice question test. You take it and find out that you passed!! They take you over to the mock")
-                print("\nbridge and show you how to create gravity! When you are in the bridge they turn off a switch and you float!! You")
-                print("\nare amazed on how they are able to do this!")
+                print("\nYou chose how to make gravity. The soldier then files you into a classroom with a mock "
+                      "bridge in it. You are very curious on how you are going to create gravity!! They sit you "
+                      "down at a desk and throw a big manual on the desk for you to study. You study all you can "
+                      "about gravity. Then there is a test that they ask everybody to take. It is a very long "
+                      "multiple choice question test. You take it and find out that you passed!! They take you "
+                      "over to the mock bridge and show you how to create gravity! When you are in the bridge "
+                      "they turn off a switch and you float!! You are amazed on how they are able to do this!")
                 input("\nPress Enter to continue...")
                 break
             elif success == 3:
-                print("\nYou chose how to fix quantium communications. The soldier then files you into a classroom with this huge communication")
-                print("\nequipment. There is are muliple desks. You go to sit down at one and they throw a huge manual on your desk. You look")
-                print("\nthrough it and it is a lot of information! After reading through the manual they give you a test. This very long")
-                print("\nmultiple choice test. You take the test and find out you passed!! Then you go over to the large communication equipment")
-                print("\nthey explain you can talk real time with no delay anywhere in the universe!! They use the mic to talk to someobdy. You")
-                print("\nhear a voice on the other end. You ask where the voice is from they say \"That is all the way from Pluto!\"")
+                print("\nYou chose how to fix quantium communications. The soldier then files you into a "
+                      "classroom with this huge communication equipment. There is are muliple desks. You go to "
+                      "sit down at one and they throw a huge manual on your desk. You look through it and it is "
+                      "a lot of information! After reading through the manual they give you a test. This very "
+                      "long multiple choice test. You take the test and find out you passed!! Then you go over "
+                      "to the large communication equipment they explain you can talk real time with no delay "
+                      "anywhere in the universe!! They use the mic to talk to someobdy. You hear a voice on the "
+                      "other end. You ask where the voice is from they say \"That is all the way from Pluto!\"")
                 input("\nPress Enter to continue...")
                 break
             elif success == 4:
@@ -195,13 +210,16 @@ class Game:
                 break
         while True:
             print("\n\n\n\n***********Chapter 2***********")
-            print("\nYou just got done doing some training. Now you are stronger than ever! You get hearded into a large auditorium.")
-            print("\nThere is a speaker that says \"You are all almost through your training. Now we tell you more about the situation.")
-            print("\nThere is an alien race called The Tau Ceties that are coming to destroy the world in the future. The Polarians have")
-            print("\nto help us get ready for this invasion. We have begun fitting out planes with pulse energy weapons, our communication")
-            print("\nequiment has been upgraded to work on quantium technology, and our engines are faster than ever! You will all now")
-            print("\nbe critical in winning this war. You guys will be sent deep out in space to fight on the front lines. With the training")
-            print("\nyou have recieved you are now ready to fight!!!\"")
+            print("\nYou just got done doing some training. Now you are stronger than ever! You get hearded into "
+                  "a large auditorium.")
+            print("\nThere is a speaker that says \"You are all almost through your training. Now we tell you "
+                  "more about the situation.")
+            print("\nThere is an alien race called The Tau Ceties that are coming to destroy the world in the "
+                  "future. The Polarians have to help us get ready for this invasion. We have begun fitting out "
+                  "planes with pulse energy weapons, our communication equiment has been upgraded to work on "
+                  "quantium technology, and our engines are faster than ever! You will all now be critical in "
+                  "winning this war. You guys will be sent deep out in space to fight on the front lines. With "
+                  "the training you have recieved you are now ready to fight!!!\"")
             print("\n\t1.Hear more from the speaker ")
             print("\n\t2.Yell and scream")
             print("\n\t3.Run out the door")
@@ -214,26 +232,30 @@ class Game:
                 time.sleep(3)
                 continue
             if success == 1:
-                print("\nYou choose to hear more from the speaker. He continues \"Now that we are all ready we are going to assign you with")
-                print("\nyour ship. Everybody come up to the desks up front and get your assignment. This will be the most important thing")
-                print("\nin your life! Make all of us at the ISA proud!\"")
+                print("\nYou choose to hear more from the speaker. He continues \"Now that we are all ready we "
+                      "are going to assign you with your ship. Everybody come up to the desks up front and get "
+                      "your assignment. This will be the most important thing in your life! Make all of us at "
+                      "the ISA proud!\"")
                 input("\nPress Enter to continue...")
                 break
             elif success == 2:
-                print("\nYou choose to yell and scream. You get frightened by the incoming invasion and start to yell ans scream! The soldiers")
-                print("\nrush to you and try to contain you. They end up throwing you in a small cell to rot away.")
+                print("\nYou choose to yell and scream. You get frightened by the incoming invasion and start to "
+                      "yell ans scream! The soldiers rush to you and try to contain you. They end up throwing "
+                      "you in a small cell to rot away.")
                 input("\nPress Enter to try again...")
                 continue
             elif success == 3:
-                print("\nYou choose to run to the door. You get frightened by the incoming invasion and start to run to the door. The")
-                print("\nsoldiers intercept you and restrain you. They detain you and throw you in a small cell to rot away.")
+                print("\nYou choose to run to the door. You get frightened by the incoming invasion and start to "
+                      "run to the door. The soldiers intercept you and restrain you. They detain you and throw "
+                      "you in a small cell to rot away.")
                 input("\nPress Enter to try again...")
                 continue
         while True:    
             print("\n\n\n\n***********Chapter 2***********")
-            print("\nYou hear all that was said. You feel empowered! You get up and go to the front to get your ship assignment and you")
-            print("\nnotice somebody you know in line. You see your friend you met at the camp on earth! You say \"Hey! I remember you")
-            print("\nfrom the camp on earth! I never got your name. What was your name?\"")
+            print("\nYou hear all that was said. You feel empowered! You get up and go to the front to get your "
+                  "ship assignment and you notice somebody you know in line. You see your friend you met at the "
+                  "camp on earth! You say \"Hey! I remember you from the camp on earth! I never got your name. "
+                  "What was your name?\"")
             characterPerson = ""
             characterShip = ""
             while True:
@@ -244,16 +266,18 @@ class Game:
                 break
             character_data.save_character_work(characterPerson)
             print("\n\n\n\n***********Chapter 2***********")
-            print(f"\n\"Hey {characterPerson} how have you been doing? This is all crazy isn't it? The Tau Ceties are coming? and")
-            print(f"\nThe Polarians are here to help us? I am getting very overwhelmed.\" He replies \"Hey {recalledName} yes I")
-            print("\nknow me too! They took me from my house and put me in that camp with no warning! I heard that the ISA is some super")
-            print("\nsecret organization that has been around since Apollo! They have super advanced technology and with tech from the future")
-            print("\nthey will be unstoppable! We have to win this war for the world!!!\"")
+            print(f"\n\"Hey {characterPerson} how have you been doing? This is all crazy isn't it? The Tau "
+                  "Ceties are coming? and The Polarians are here to help us? I am getting very overwhelmed.\" "
+                  f"He replies \"Hey {recalledName} yes I know me too! They took me from my house and put me in "
+                  "that camp with no warning! I heard that the ISA is some super secret organization that has "
+                  "been around since Apollo! They have super advanced technology and with tech from the future "
+                  "they will be unstoppable! We have to win this war for the world!!!\"")
             input("\nPress Enter to continue...")
             print("\n\n\n\n***********Chapter 2***********")
-            print(f"\nYou and your friend {characterPerson} get done with all your training and now it is time for you to go to")
-            print("\nyour ship. You get in a line of people and you see there are three desks with officer's at them. You get to the")
-            print("\nend of the line and a soldier says \"Let me see your ticket\" You pull out your ticket and he scans the code.")
+            print(f"\nYou and your friend {characterPerson} get done with all your training and now it is time "
+                  "for you to go to your ship. You get in a line of people and you see there are three desks "
+                  "with officer's at them. You get to the end of the line and a soldier says \"Let me see your "
+                  "ticket\" You pull out your ticket and he scans the code.")
             print("\nHe says \"You can choose from these ships. The Stargazer, The Nostromo, and The Phoenix\"")
             while True:
                 characterShip = input("\nPlease type which ship you would like to be stationed on: ")
@@ -263,11 +287,13 @@ class Game:
                 break
             character_data.save_character_work(characterPerson, characterShip)
             print("\n\n\n\n***********Chapter 2***********")
-            print(f"\nYou have choosen {characterShip}. Congrats! Your friend {characterPerson} got assigned the exact same ship!")
-            print("\nYou are led outside by a soldier. Before going out the airlock you are given a small device that he says \"This is your")
-            print("\nspace suit. Place it on your chest and a thin film will cover your body allowing you to go in space\" You put the device")
-            print("\non your chest and it activates. A thin film covers your body. You walk out the airlock with the other recruits and see a")
-            print("\nlarge landing pad with multiple ships on it!")
+            print(f"\nYou have choosen {characterShip}. Congrats! Your friend {characterPerson} got assigned the "
+                  "exact same ship!")
+            print("\nYou are led outside by a soldier. Before going out the airlock you are given a small device "
+                  "that he says \"This is your space suit. Place it on your chest and a thin film will cover "
+                  "your body allowing you to go in space\" You put the device on your chest and it activates. A "
+                  "thin film covers your body. You walk out the airlock with the other recruits and see a large "
+                  "landing pad with multiple ships on it!")
             input("\nPress Enter to continue to Chapter 3...")
             chapter3.Game().chapter3()
             return True
