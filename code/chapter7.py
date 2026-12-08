@@ -118,7 +118,8 @@ class Game:
         input("\n\n\n\n\nPress Enter to continue... ")
 
         while True:
-            print("\n\n\n\n\n\n\n\n\n\n**************************************************Chapter 7**************************************************")
+            print("\n\n\n\n***********Chapter 7***********")
+            print("\nYou are now almost to Tau Ceti... You get nervous... You know a big battle is about to happen and")
             print("\nYou just arrived to the Tau Ceti homeworld... when you drop out of FTL you see their planet")
             print("\nwith a large moon orbiting it.The planet looks a lot like Earth!It is much bigger though,")
             print("\na \"Super Earth\". There is a large blue ocean covering it with multiple continents all over.")
@@ -160,7 +161,7 @@ class Game:
                 print("You have just unlocked an Easter Egg!!!!")
                 input("\n\nPress Enter to Continue...")
         while True:
-            print("\n\n\n\n\n\n\n\n\n\n**************************************************Chapter 7**************************************************")
+            print("\n\n\n\n***********Chapter 7***********")
             print("\nYou group up with the polarians and they brought a lot of ships!!Compared to yours you feel")
             print("\nsmall... You agree to move in fast and flank from the other side.So the polarians flank from")
             print("\nthe back of the moon while you take their fleight head on!!!There ships start to make shape in")
@@ -201,7 +202,7 @@ class Game:
                 continue
 
         while True:
-            print("\n\n\n\n\n\n\n\n\n\n**************************************************Chapter 7**************************************************")
+            print("\n\n\n\n***********Chapter 7***********")
             print("\nYou wonder what is going on ? Why did the Captian not give them permission to fire ? Everybody")
             print("\nyells and screams!\"Why didnt you attack???\" The Captian says \"remember back on the base")
             print("\nI do no believe they wanted to fire first.I am testing my theory. \" So we are at a stand")
@@ -241,7 +242,7 @@ class Game:
                 continue
 
         while True:
-            print("\n\n\n\n\n\n\n\n\n\n**************************************************Chapter 7**************************************************")
+            print("\n\n\n\n***********Chapter 7***********")
             print("\nNow that the Polarians fired first The Tau Ceti's are not holding back at all. They ")
             print("\nare firing from everywhere!The moon base is launching even more ships into orbit.")
             print("\nYour captian orders everybody to battle positions and to start firing on the Tau Ceti's.")
@@ -287,7 +288,7 @@ class Game:
                 continue
 
         while True:
-            print("\n\n\n\n\n\n\n\n\n\n**************************************************Chapter 7**************************************************")
+            print("\n\n\n\n***********Chapter 7***********")
             print("\nThere is a massive battle going on right now!Your ship is sending volly after volly")
             print("\nof missles at the moon while The Polarians are fighting the drones with their drones.")
             print("\nJust as you get a warning that the planet has launched their drones you are focused on")
@@ -328,7 +329,7 @@ class Game:
                 break
 
         while True:
-            print("\n\n\n\n\n\n\n\n\n\n**************************************************Chapter 7**************************************************")
+            print("\n\n\n\n***********Chapter 7***********")
             print("\nThe planet just explodedand is now just a bunch of rubble with a cloud of gas surrounding it.")
             print("\nYou are finally taking a breath now that you have deffeated The Tau Ceti's. You take a look")
             print("\naround and see that you only have a few ships left and The Polarians only had a few")
@@ -371,7 +372,7 @@ class Game:
                 continue
 
         while True:
-            print("\n\n\n\n\n\n\n\n\n\n**************************************************Chapter 7**************************************************")
+            print("\n\n\n\n***********Chapter 7***********")
             print("\nYou just docked with the pod and you make your way to on the pod to investigate more.")
             print("\nYou get on the podand you are greated by two Tau Ceti's. They are humonoid with")
             print("\nsome ridges around their noses.They tell you about how this ship was designed years")
@@ -415,7 +416,7 @@ class Game:
                 break
 
         while True:
-            print("\n\n\n\n\n\n\n\n\n\n**************************************************Chapter 7**************************************************")
+            print("\n\n\n\n***********Chapter 7***********")
             print("\nYou are talking with The Tau Ceti's and they knew they would be the last two living Tau Ceti's")
             print("\nif they failed. Now they are here and they have a planet in mind. A planet not to dissimalar from")
             print("\ntheir homeworld. They explain how they did not start this war. The Polarians fired first")
@@ -487,7 +488,7 @@ class Game:
                 input("\nPress Enter to continue...")
                 break
 
-        print("\n\n\n\n**************************************************Chapter 7***************************************************")
+        print("\n\n\n\n***********Chapter 7***********")
         print("\nYou set off into deep space with The Tau Ceti's on your way to repopulate another world! You miss home")
         print("\nbut you know this needs to be done and they will be proud in the end...")
         input("\nPress Enter to continue...")

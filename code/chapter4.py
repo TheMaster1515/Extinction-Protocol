@@ -153,7 +153,7 @@ class Game:
         input("\nPress Enter to continue... ")
 
         while True:
-            print("\n\n\n\n**************************************************Chapter 4**************************************************")
+            print("\n\n\n\n***********Chapter 4***********")
             print(f"\nYou are leaving the Solar System now in your the {recalledShip}. You are just now finally getting the hang")
             print(f"\nof your job of being a {recalledJob}. There is an anoucement that comes over the speakers saying \"We will be")
             print("\nlanding soon. Please prepare.\" You wonder why you are landing? Why are you landing so soon? It seems like you")
@@ -185,7 +185,7 @@ class Game:
                 break
 
         while True:
-            print("\n\n\n\n**************************************************Chapter 4***************************************************")
+            print("\n\n\n\n***********Chapter 4***********")
             print(f"\nYou ask a higher ranking soldier what is going on? He tells you \"{recalledName} we are landing on")
             print("\na forward operating base of the Polarians.\" You finally land and are docked with the base. When you get on")
             print("\nthe base you realize that it is very simaliar to the base on Europa! You wonder why the Polarians would")
@@ -225,7 +225,7 @@ class Game:
 
 
         while True:
-            print("\n\n\n\n**************************************************Chapter 4***************************************************")
+            print("\n\n\n\n***********Chapter 4***********")
             print(f"\nYou are on the base when it comes under attack!! You race to find your ship. Finally you find {recalledShip}.")
             print("\nYou get on to your ship and take your station. The FTL drive starts to spin up. You take off and the stars start")
             print("\nto pass very quickly. Then before you know it you are back at sub light speed. Then a moon shows up out the")
@@ -260,7 +260,7 @@ class Game:
                 continue
 
         while True:
-            print("\n\n\n\n**************************************************Chapter 4***************************************************")
+            print("\n\n\n\n***********Chapter 4***********")
             print("\nYou are firing on the large ships in orbit. With an exchange of fire between all of the ships you finally are making")
             print("\nsome headway! You make one final push and destroy all the ships in orbit. You notice that the fight was a little")
             print("\nto easy. Durring the attack you loose a couple of your ships. Then the base finally comes into view. You lanch all")

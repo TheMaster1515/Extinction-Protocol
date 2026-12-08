@@ -153,7 +153,7 @@ class Game:
         input("\nPress Enter to continue... ")
 
         while True:
-            print("\n\n\n\n\n\n\n\n**************************************************Chapter 5***************************************************")
+            print("\n\n\n\n***********Chapter 5***********")
             print("\nYou are on your way to the next outpost of the Tau Ceti's and the earth just got attacked.")
             print("\nEarth got attacked by the Tau Ceti's. It wasnt a bad attack but it was a first strike.")
             print("\nOne mothership came into orbit and launched drones that went after colorado. Why colorado?")
@@ -197,7 +197,7 @@ class Game:
                 input("\n\nPress Enter to Continue...")
 
         while True:
-            print("\n\n\n\n**************************************************Chapter 5***************************************************")
+            print("\n\n\n\n***********Chapter 5***********")
             print(f"\nYou are on the {recalledShip} on your way to the next outpost. Your thoughts are with your friends and family")
             print("\nthat are back on earth. Your ship is at 24x the speed of light when all the sudden there is an")
             print("\nannoucment \"We are dropping out of FTL\" The ship then slows down very abruptly. You look out the window")
@@ -241,7 +241,7 @@ class Game:
                 continue
 
         while True:
-            print("\n\n\n\n**************************************************Chapter 5***************************************************")
+            print("\n\n\n\n***********Chapter 5***********")
             print("\nThe drone flies out of the hangar very fast and supprisingly silent. There is a star outside with multiple planets")
             print("\norbiting. The drone flies to the closest planet. It is a rocky body that is about the size of earth. You are ")
             print("\namazed! You wonder if this planet is here then maybe the whole universe is full of life! The drone makes a")
@@ -280,7 +280,7 @@ class Game:
                 break
 
         while True:
-            print("\n\n\n\n**************************************************Chapter 5***************************************************")
+            print("\n\n\n\n***********Chapter 5***********")
             print(f"\n{recalledShip} drops out of FTL and the captian says \"There may be a sabature on the ship...\"")
             print("\nYou look out the window to see a large moon. On the moon you see that it looks almost")
             print("\nexactly like the last base you attacked. There is a few large ships in orbit and a large")
@@ -324,7 +324,7 @@ class Game:
                 continue
 
         while True:
-            print("\n\n\n\n**************************************************Chapter 5***************************************************")
+            print("\n\n\n\n***********Chapter 5***********")
             print(f"\n{recalledShip} and The Flyer are heading to the moon to attack the orbiting ships. You are pointing the")
             print("\nship strait at the biggest carrier in orbit. The Flyer takes aim at the carrier right next to it! You ")
             print(f"\nboth fire at the same time taking straffing runs at the ships. The Flyer is doing an amazing amount")
@@ -365,7 +365,7 @@ class Game:
                 input("\nPress Enter to try again...")
                 continue
 
-        print("\n\n\n\n**************************************************Chapter 5***************************************************")
+        print("\n\n\n\n***********Chapter 5***********")
         print("\nYou have just blown up two huge ships and cleared the blast. You make your way back to the moon to see")
         print("\nwhat is left of the Tau Ceties. You notice that the explosions caused more damage to the base on the moon.")
         print("\nThe base appears to be one fire. You realize that the two exploding ships in orbit have blown up the base")

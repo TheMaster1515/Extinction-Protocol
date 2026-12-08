@@ -7,7 +7,8 @@ def drawEasterEggEarth():
     print("                   00100000 01100110 				\n")
     print("              01100101 01100101 01101100 			\n")
     print("              00100000 01110100 01101000 			\n")
-    print("              01100101 00100000 01101110 			\n")
+    print("                  print("\n\n\n\n***********Chapter 2***********")
+        01100101 00100000 01101110 			\n")
     print("          01100101 01100101 01100100 00100000 		\n")
     print("     01110100 01101000 01100101 00100000 01101110 	\n")
     print("          01100101 01100101 01100100 00100000 		\n")
@@ -47,7 +48,7 @@ class Game:
         recalledPerson, recalledShip = self.recallCharacterWork("files/character.txt")
         recalledJob = self.recallCharacterJob("files/character.txt")
         while True:
-            print("\n\n\n\n**************************************************Chapter 2***************************************************")
+            print("\n\n\n\n***********Chapter 2***********")
             print(f"\nNow that you have choosen your job you will have to go through basic training. Some soldiers come over and tell you")
             print(f"\n\"Hey {recalledName} come over here to get in processed.\" You walk over to a soldier that escorts you into a")
             print("\nshuttle. There are about a dozen other recruits there. You look out the window as you fly away. You see the ground")
@@ -83,7 +84,7 @@ class Game:
                 input("\nPress Enter to try again...")
                 continue
         while True:
-            print("\n\n\n\n**************************************************Chapter 2***************************************************")
+            print("\n\n\n\n***********Chapter 2***********")
             print(f"\nYou choose {recalledJob}. Congrats!! You have just made a major decision that will choose the path of your life.")
             print("\nYou enter a very large room with multiple doors. A soldier at the desk says \"Go to door number 4\" You go over to")
             print(f"\ndoor number 4 and you find yourself in a room filled with bunks. Somebody asks you \"Hey are you from {recalledColony}?\"")
@@ -117,7 +118,7 @@ class Game:
                 input("\nPress Enter to continue...")
                 break
         while True:
-            print("\n\n\n\n**************************************************Chapter 2***************************************************")
+            print("\n\n\n\n***********Chapter 2***********")
             print("\nWhen you look at your foot locker you see a note on it. Very curious. You read the note and it says")
             print("\n\"What object has keys that open no lock, space but no room, and you can enter but not go in?\"")
             print("\n\t1.A computer keyboard")
@@ -145,7 +146,7 @@ class Game:
                 input("\nPress Enter to try again...")
                 continue
         while True:
-            print("\n\n\n\n**************************************************Chapter 2***************************************************")
+            print("\n\n\n\n***********Chapter 2***********")
             print("\nYou leave the room and are filed into a line where a soldier says \"You are here for basic training along with all")
             print("\nthe other training you have had you will recieve special training. Please pick from the following options for your")
             print("\ntraining.\"")
@@ -194,7 +195,7 @@ class Game:
                 input()
                 break
         while True:
-            print("\n\n\n\n**************************************************Chapter 2***************************************************")
+            print("\n\n\n\n***********Chapter 2***********")
             print("\nYou just got done doing some training. Now you are stronger than ever! You get hearded into a large auditorium.")
             print("\nThere is a speaker that says \"You are all almost through your training. Now we tell you more about the situation.")
             print("\nThere is an alien race called The Tau Ceties that are coming to destroy the world in the future. The Polarians have")
@@ -230,7 +231,7 @@ class Game:
                 input("\nPress Enter to try again...")
                 continue
         while True:    
-            print("\n\n\n\n**************************************************Chapter 2***************************************************")
+            print("\n\n\n\n***********Chapter 2***********")
             print("\nYou hear all that was said. You feel empowered! You get up and go to the front to get your ship assignment and you")
             print("\nnotice somebody you know in line. You see your friend you met at the camp on earth! You say \"Hey! I remember you")
             print("\nfrom the camp on earth! I never got your name. What was your name?\"")
@@ -243,14 +244,14 @@ class Game:
                     continue
                 break
             character_data.save_character_work(characterPerson)
-            print("\n\n\n\n**************************************************Chapter 2***************************************************")
+            print("\n\n\n\n***********Chapter 2***********")
             print(f"\n\"Hey {characterPerson} how have you been doing? This is all crazy isn't it? The Tau Ceties are coming? and")
             print(f"\nThe Polarians are here to help us? I am getting very overwhelmed.\" He replies \"Hey {recalledName} yes I")
             print("\nknow me too! They took me from my house and put me in that camp with no warning! I heard that the ISA is some super")
             print("\nsecret organization that has been around since Apollo! They have super advanced technology and with tech from the future")
             print("\nthey will be unstoppable! We have to win this war for the world!!!\"")
             input("\nPress Enter to continue...")
-            print("\n\n\n\n**************************************************Chapter 2***************************************************")
+            print("\n\n\n\n***********Chapter 2***********")
             print(f"\nYou and your friend {characterPerson} get done with all your training and now it is time for you to go to")
             print("\nyour ship. You get in a line of people and you see there are three desks with officer's at them. You get to the")
             print("\nend of the line and a soldier says \"Let me see your ticket\" You pull out your ticket and he scans the code.")
@@ -262,7 +263,7 @@ class Game:
                     continue
                 break
             character_data.save_character_work(characterPerson, characterShip)
-            print("\n\n\n\n**************************************************Chapter 2***************************************************")
+            print("\n\n\n\n***********Chapter 2***********")
             print(f"\nYou have choosen {characterShip}. Congrats! Your friend {characterPerson} got assigned the exact same ship!")
             print("\nYou are led outside by a soldier. Before going out the airlock you are given a small device that he says \"This is your")
             print("\nspace suit. Place it on your chest and a thin film will cover your body allowing you to go in space\" You put the device")

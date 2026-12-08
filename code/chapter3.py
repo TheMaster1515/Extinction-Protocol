@@ -150,7 +150,7 @@ class Game:
         print("\n     *****************")
         print("\n________________________________________________________________________________________________________________________")
         input("\nPress Enter to continue... ")
-        print("\n\n\n\n**************************************************Chapter 3**************************************************")
+        print("\n\n\n\n***********Chapter 3*********")
         print(f"\nYou have arrived at your ship {recalledShip}. Once you get to your ship there is a broadcast over all channels.")
         print("\nYou see the leader of the ISA on the screen talking in a press conference. He says \"Hello new recruits! Welcome to")
         print("\nthe ISA. You guys probably are wondering what is going on? This all seemed very rushed and last minute but, here")
@@ -198,7 +198,7 @@ class Game:
                 
                 input("\n\nPress Enter to Continue...")
         while True:
-            print("\n\n\n\n**************************************************Chapter 3***************************************************")
+            print("\n\n\n\n***********Chapter 3*********")
             print("\nYou have started your journey to Tau Ceti to destroy the Tau Ceit's but on your way you have to stop and get fuel. They")
             print("\nmake an announcement \"Prepare for landing\" You are wondering where you are landing!! You look out the window and see a")
             print("\nmoon like object covered in ice but you see this small base that has the words ISA on it. You ask your friend")
@@ -237,7 +237,7 @@ class Game:
                 input("\nPress Enter to try again...")
                 continue
         while True:
-            print("\n\n\n\n**************************************************Chapter 3***************************************************")
+            print("\n\n\n\n***********Chapter 3***********")
             print(f"\nYou are in the hanger and you ask your friend \"Hey {recalledPerson} why do they have so many drones?\" He")
             print("\nreplies with \"They have been preparing for a battle like this for decades!\" You realize that this war just got")
             print("\nvery real. You get a little scared knowing if you fail the world with be destroyed. Now what do you want to do?")
@@ -273,7 +273,7 @@ class Game:
                 input("\nPress Enter to continue...")
                 break
         while True:
-            print("\n\n\n\n**************************************************Chapter 3***************************************************")
+            print("\n\n\n\n***********Chapter 3***********")
             print(f"\nYou and {recalledPerson} are on your ship {recalledShip} and you guys are starting to get a routine")
             print("\ndown. You get up in the morning and excerise, get ready for the day, get breakfast, and then start your shift for the")
             print("\nday. When you get done you usually spend time gaming and making new games. You look out your window and see the Oort")
@@ -309,7 +309,7 @@ class Game:
                 print("\nFTL. You see a bright light and then you suddenly explode!!")
                 input("\nPress Enter to try again...")
                 continue
-            print("\n\n\n\n**************************************************Chapter 3***************************************************")
+            print("\n\n\n\n***********Chapter 3***********")
             print("\nYou leave the solar system at 24x the speed of light! As you leave you reflect on your life and realize")
             print("\nyou may not come back from this. You remind yourself that you need to stay strong to help the world.")
             print("\nPress Enter to continue to Chapter 4...")

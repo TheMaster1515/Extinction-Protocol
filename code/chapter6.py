@@ -114,7 +114,7 @@ class Game:
         input("\n\n\nPress Enter to continue... ")
 
         while True:
-            print("\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n**************************************************Chapter 6**************************************************")
+            print("\n\n\n\n***********Chapter 6***********")
             print("\nYou just destroyed the second tau ceti outpostand you are ready for this trip to be over with")
             print("\nand back at home.You fly by the moon's base to inspect and make sure all targets are destroied.")
             print("\nWhen you pass by you look out the window and see the whole moon on fire!!The Polarians land")
@@ -152,7 +152,7 @@ class Game:
                 break
 
         while True:
-            print("\n\n\n\n**************************************************Chapter 6***************************************************")
+            print("\n\n\n\n***********Chapter 6***********")
             print("\nYou are still wondering what that meant \"The Final Base Has Fallen\" you quickly phone home. When you try to phone")
             print("\nhome there is no answer it doesnt even ring. You ask if anybody has heard from earth? Nobody answers... You go to the")
             print("\nCaptian and ask him what is going on? He replies with \"We are in comms black out. After that transmision was sent")
@@ -191,7 +191,7 @@ class Game:
                 break
 
         while True:
-            print("\n\n\n\n**************************************************Chapter 6***************************************************")
+            print("\n\n\n\n***********Chapter 6***********")
             print("\nWhy did they just say they will take it from here? They must know who sent that transmission but want to keep it")
             print("\nclassified. There is not much you can do about it right now except put it out of your mind. Your focus shifts to")
             print("\nEarth. Now that the traitor has been located the ship now will let you communicate outside of the ship. You call")
@@ -228,7 +228,7 @@ class Game:
                 continue
 
         while True:
-            print("\n\n\n\n**************************************************Chapter 6***************************************************")
+            print("\n\n\n\n***********Chapter 6***********")
             print("\nYou have made up your mind. You are continueing on with the mission but your focus goes back on earth. You hear")
             print("\nsomebody talking about what happened on earth and you ask what happened. He says \"The Tau Ceties planned a first")
             print("\nstrike against Earth before their main fleat arrives. This must mean the main fleet must be close to Earth. They")
@@ -273,7 +273,7 @@ class Game:
                 print("You have just unlocked an Easter Egg!!!!")
                 input("\n\nPress Enter to Continue...")
         while True:
-            print("\n\n\n\n**************************************************Chapter 6***************************************************")
+            print("\n\n\n\n***********Chapter 6***********")
             print("\nThe ship jumps to FTL. You are now on your way to the final base of the Tau Ceti's. This makes you a little nervous.")
             print("\nIf this doesnt work then the human race will cease to exsist. You get back to your bunk and think about your ")
             print("\ntheory on the Tau Ceti's. Maybe they were attacked by us and the Polarians decades ago. Why would they attack ")
@@ -309,7 +309,7 @@ class Game:
                 break
 
         while True:
-            print("\n\n\n\n**************************************************Chapter 6***************************************************")
+            print("\n\n\n\n***********Chapter 6***********")
             print("\nYou still have so many questions but now is not the time. You are on your way to what could be the biggest battle")
             print("\nyet. You need to focus on what to do to get ready for this fight. You are still traveling 24x the speed of light")
             print("\nbut you feel like this is taking forever. Once you get to the Tau Ceti homeworld there will be no time")
@@ -342,7 +342,7 @@ class Game:
                 input("\nPress Enter to continue...")
                 break
 
-        print("\n\n\n\n**************************************************Chapter 6***************************************************")
+        print("\n\n\n\n***********Chapter 6***********")        
         print("\nYou are now almost to Tau Ceti... You get nervous... You know a big battle is about to happen and")
         print("\nyou do not know if you will walk away from this. Your thoughts go back to your loved ones")
         print("\non " + recalledColony + ". If you fail they may not make it. You may not make it...")
