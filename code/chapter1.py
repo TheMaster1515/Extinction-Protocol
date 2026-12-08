@@ -56,7 +56,9 @@ class Game:
             cv2.namedWindow(window_name, cv2.WINDOW_NORMAL)
             cv2.imshow(window_name, image)
             try:
-                cv2.setWindowProperty(window_name, cv2.WND_PROP_FULLSCREEN, cv2.WINDOW_FULLSCREEN)
+                height, width = image.shape[:2]
+                scale = min(1.0, 900 / width, 600 / height)
+                cv2.resizeWindow(window_name, int(width * scale), int(height * scale))
                 cv2.setWindowProperty(window_name, cv2.WND_PROP_TOPMOST, 1)
             except Exception:
                 pass
@@ -72,7 +74,12 @@ class Game:
                 key = cv2.waitKey(1)
                 if key != -1 or key == 27:
                     break
-            cv2.destroyAllWindows()
+            try:
+                cv2.destroyAllWindows()
+                for _ in range(5):
+                    cv2.waitKey(1)
+            except cv2.error:
+                pass
         else:
             print("Error: Could not open or find the image.")
         print("\nGAME WILL START IN 5...")

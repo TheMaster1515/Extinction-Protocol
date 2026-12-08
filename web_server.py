@@ -95,8 +95,11 @@ def write_high_scores(scores):
         raise
 
 
+START_CHAPTERS = {"1", "2", "2.1", "2.2", "3", "4", "5", "6", "7"}
+
+
 class Session:
-    def __init__(self, character, chapter8_unlocked):
+    def __init__(self, character, chapter8_unlocked, chapter=None):
         self.directory = tempfile.TemporaryDirectory(prefix="extinction-")
         try:
             if character:
@@ -113,6 +116,7 @@ class Session:
                 cwd=self.directory.name,
                 stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                 text=True, encoding="utf-8", bufsize=1,
+                env={**os.environ, "EXTINCTION_START_CHAPTER": chapter or ""},
             )
         except OSError:
             self.directory.cleanup()
@@ -283,6 +287,9 @@ class Handler(BaseHTTPRequestHandler):
             chapter8_unlocked = data.get("chapter8Unlocked", False)
             if type(chapter8_unlocked) is not bool:
                 return self.reply(HTTPStatus.BAD_REQUEST, {"error": "Invalid chapter unlock data."})
+            chapter = data.get("chapter")
+            if chapter is not None and chapter not in START_CHAPTERS:
+                return self.reply(HTTPStatus.BAD_REQUEST, {"error": "Invalid chapter."})
             old = self.session()
             if old:
                 with sessions_lock:
@@ -295,7 +302,7 @@ class Handler(BaseHTTPRequestHandler):
                 if len(sessions) >= SESSION_LIMIT:
                     return self.reply(HTTPStatus.SERVICE_UNAVAILABLE, {"error": "The server is full. Please try again later."})
                 try:
-                    session = Session(character, chapter8_unlocked)
+                    session = Session(character, chapter8_unlocked, chapter)
                 except OSError:
                     logging.exception("Unable to start game")
                     return self.reply(HTTPStatus.INTERNAL_SERVER_ERROR, {"error": "Unable to start the game."})

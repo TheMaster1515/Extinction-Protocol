@@ -198,6 +198,15 @@ test("?chapter8 opens the arcade directly and returns to the welcome screen", as
   assert.equal(tab.requests.length, 0);
 });
 
+test("?chapter=4 starts the game at that chapter without the welcome click", async () => {
+  const tab = browser(new Map(), false, [], "?chapter=4");
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(JSON.parse(tab.requests[0].options.body).chapter, "4");
+  assert.equal(tab.elements.get("welcome").hidden, true);
+  assert.equal(tab.elements.get("story").hidden, false);
+  vm.runInContext("running = false", tab.sandbox);
+});
+
 test("the prompt is the last line of the story text and is not repeated", async () => {
   const tab = browser(new Map(), false, [{type: "input", prompt: "\nPress Enter to continue..."}]);
   const appended = [];

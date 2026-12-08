@@ -58,10 +58,11 @@ class WebTests(unittest.TestCase):
         connection.close()
         return status, headers, contents
 
-    def start(self, design=True, character=None, chapter8_unlocked=False):
-        status, headers, _ = self.request(
-            "POST", "/api/start", {"character": character or {}, "chapter8Unlocked": chapter8_unlocked}
-        )
+    def start(self, design=True, character=None, chapter8_unlocked=False, chapter=None):
+        body = {"character": character or {}, "chapter8Unlocked": chapter8_unlocked}
+        if chapter is not None:
+            body["chapter"] = chapter
+        status, headers, _ = self.request("POST", "/api/start", body)
         self.assertEqual(status, 200)
         cookie = headers["Set-Cookie"].split(";", 1)[0]
         self.characters[cookie] = dict(character or {})
@@ -117,6 +118,16 @@ class WebTests(unittest.TestCase):
         self.assertIn("Job: Pilot", output)
         self.assertIn("Friend: Friend", output)
         self.assertIn("Ship: Star", output)
+
+    def test_start_can_jump_straight_to_a_chapter(self):
+        character = {"Name": "Latest", "Age": "30", "Colony": "Russia", "Person": "Friend", "Ship": "Star", "Job": "Pilot"}
+        cookie = self.start(design=False, character=character, chapter="3")
+        events = self.wait_for(cookie, "input")
+        output = "".join(event.get("text", "") for event in events)
+        self.assertIn("Name: Latest", output)
+        self.assertNotIn("Choose which chapter", output)
+        for invalid in ("9", "../1", 3, ""):
+            self.assertEqual(self.request("POST", "/api/start", {"chapter": invalid})[0], 400)
 
     def test_start_at_level_without_saved_character(self):
         cookie = self.start(design=False)

@@ -16,27 +16,32 @@ from wrap_print import print
 def pause(seconds):
     time.sleep(seconds)
 
-def chapterx():
+def chapterx(start=None):
     while True:
-        print("\n\n\n\n*********Chapter Select*********")
-        print("\nChoose which chapter to start on")
-        print("\nChoose from the following choices:")
-        print("\n\t1.Chapter 1")
-        print("\n\t2.Chapter 2")
-        print("\n\t2.1.Chapter 2 Earth")
-        print("\n\t2.2.Chapter 2 Moon")
-        print("\n\t3.Chapter 3")
-        print("\n\t4.Chapter 4")
-        print("\n\t5.Chapter 5")
-        print("\n\t6.Chapter 6")
-        print("\n\t7.Chapter 7")
+        if not start:
+            print("\n\n\n\n*********Chapter Select*********")
+            print("\nChoose which chapter to start on")
+            print("\nChoose from the following choices:")
+            print("\n\t1.Chapter 1")
+            print("\n\t2.Chapter 2")
+            print("\n\t2.1.Chapter 2 Earth")
+            print("\n\t2.2.Chapter 2 Moon")
+            print("\n\t3.Chapter 3")
+            print("\n\t4.Chapter 4")
+            print("\n\t5.Chapter 5")
+            print("\n\t6.Chapter 6")
+            print("\n\t7.Chapter 7")
+            if os.path.exists("files/chapter8_complete.txt"):
+                print("\n\t8.Chapter 8")
+
         chapter8_unlocked = os.path.exists("files/chapter8_complete.txt")
-        if chapter8_unlocked:
-            print("\n\t8.Chapter 8")
 
         last_chapter = 8 if chapter8_unlocked else 7
         try:
-            success = input(f"\nChoose an option (1 through {last_chapter}): ").strip()
+            if start:
+                success, start = start, None
+            else:
+                success = input(f"\nChoose an option (1 through {last_chapter}): ").strip()
             if success not in ("1", "2", "2.1", "2.2", "3", "4", "5", "6", "7", "8"):
                 raise ValueError
         except ValueError:

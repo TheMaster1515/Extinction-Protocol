@@ -104,7 +104,13 @@ def main():
         chapter2.save_job = save_web_job
         character_data.save_character_work = save_web_character_work
         chapter8.unlock_chapter8 = unlock_web_chapter8
-        chapterZ.chapterz()
+        start_chapter = os.environ.get("EXTINCTION_START_CHAPTER")
+        if start_chapter:
+            import chapterX
+            chapterZ.CharacterManager().prepare_existing_character("files/character.txt")
+            chapterX.chapterx(start_chapter)
+        else:
+            chapterZ.chapterz()
     except EOFError:
         pass
     except Exception:

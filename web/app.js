@@ -102,7 +102,6 @@ async function poll(current) {
         else if (event.type === "input") {
           $("prompt").textContent = event.prompt || "Enter your response, or press Enter to continue";
           $("input-form").hidden = false;
-          $("status").hidden = true;
           // The prompt is also the last line of the story text.
           promptInOutput = Boolean(event.prompt);
           if (promptInOutput) append(event.prompt);
@@ -120,8 +119,6 @@ async function poll(current) {
           running = false;
           inputReady = false;
           $("input-form").hidden = true;
-          $("status").hidden = false;
-          $("status").textContent = "Game ended. Start over to play again.";
         }
       }
     } catch (error) {
@@ -149,26 +146,26 @@ async function send(value) {
   }
 }
 
-$("start").addEventListener("click", async () => {
+async function startGame(chapter) {
   $("start").disabled = true;
   $("error").hidden = true;
   try {
-    await request("/api/start", {character: loadCharacter(), chapter8Unlocked: loadChapter8Unlock()});
+    await request("/api/start", {character: loadCharacter(), chapter8Unlocked: loadChapter8Unlock(), chapter});
     arcade.reset();
     running = true;
     generation++;
     $("welcome").hidden = true;
     $("story").hidden = false;
     $("restart").hidden = false;
-    $("status").hidden = false;
-    $("status").textContent = "Starting game…";
     poll(generation);
   } catch (error) {
     showError(error.message);
   } finally {
     $("start").disabled = false;
   }
-});
+}
+
+$("start").addEventListener("click", () => startGame());
 
 $("restart").addEventListener("click", async () => {
   if (!confirm("Are you sure you would like to start over?")) return;
@@ -256,8 +253,6 @@ $("input-form").addEventListener("submit", async event => {
   const prompt = $("prompt").textContent;
   inputReady = false;
   $("submit-answer").disabled = true;
-  $("status").hidden = false;
-  $("status").textContent = "Continuing…";
   if (await send(value)) {
     const showPrompt = !promptInOutput && prompt !== "Enter your response, or press Enter to continue";
     promptInOutput = false;
@@ -266,7 +261,6 @@ $("input-form").addEventListener("submit", async event => {
     if ($("answer").value === value) $("answer").value = "";
   } else {
     inputReady = true;
-    $("status").hidden = true;
   }
   $("submit-answer").disabled = !inputReady;
 });
@@ -282,8 +276,6 @@ $("arcade-finish").addEventListener("click", async () => {
   $("arcade-finish").disabled = true;
   $("arcade").hidden = true;
   $("story").hidden = false;
-  $("status").hidden = false;
-  $("status").textContent = "Continuing…";
   if (await send("")) {
     arcade.close();
   } else {
@@ -293,9 +285,14 @@ $("arcade-finish").addEventListener("click", async () => {
   $("arcade-finish").disabled = false;
 });
 
-if (new URLSearchParams(window.location.search).has("chapter8")) {
+const urlParams = new URLSearchParams(window.location.search);
+const startChapter = urlParams.get("chapter");
+if (urlParams.has("chapter8") || startChapter === "8") {
   standaloneArcade = true;
   $("welcome").hidden = true;
   $("arcade").hidden = false;
   arcade.open();
+}
+else if (startChapter) {
+  startGame(startChapter);
 }
