@@ -23,9 +23,9 @@ class Game:
         try:
             with open(filename, 'r') as f:
                 lines = f.readlines()
-                name = lines[0].split(": ")[1]
-                age = int(lines[1].split(": ")[1])
-                colony = lines[2].split(": ")[1]
+                name = lines[0].split(": ")[1].strip()
+                age = int(lines[1].split(": ")[1].strip())
+                colony = lines[2].split(": ")[1].strip()
             return name, age, colony
         except (FileNotFoundError, IndexError, ValueError):
             return "Unknown", 0, "Unknown"
@@ -34,8 +34,8 @@ class Game:
         try:
             with open(filename, 'r') as f:
                 lines = f.readlines()
-                person = lines[3].split(": ")[1]
-                ship = lines[4].split(": ")[1]
+                person = lines[3].split(": ")[1].strip()
+                ship = lines[4].split(": ")[1].strip()
             return person, ship
         except (FileNotFoundError, IndexError):
             return "Unknown", "Unknown"
