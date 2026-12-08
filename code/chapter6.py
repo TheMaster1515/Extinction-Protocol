@@ -108,7 +108,7 @@ class Game:
         print("'::'  ")
 
 
-        input("\n\n\n\n\nPress Enter to continue... ")
+        input("\nPress Enter to continue... ")
 
         while True:
             print("\n\n\n\n***********Chapter 6***********")
