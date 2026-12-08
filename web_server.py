@@ -95,7 +95,7 @@ def write_high_scores(scores):
         raise
 
 
-START_CHAPTERS = {"1", "2", "2.1", "2.2", "3", "4", "5", "6", "7"}
+START_CHAPTERS = {"1", "2", "2.1", "2.2", "3", "4", "5", "6", "7", "8"}
 
 
 class Session:

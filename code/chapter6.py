@@ -94,7 +94,7 @@ class Game:
         else:
             print("Error: Could not open or find the image.")
 
-        print("\n\n\n\n\n\n\n\n\n\n\n\n\n________________________________________________________________________________________________________________________")
+        print("\n\n\n\n\n\n\n\n\n\n\n\n\n")
         print("               _-o#&&*''''?d:>b\\_")
         print("          _o/`''  '', , dMF9MMMMMHo_")
         print("       .o&#'        `MbHMMMMMMMMMMMHo.")
@@ -105,11 +105,11 @@ class Game:
         print(" ?$.            :MMMMMMMMMMMMMMMMMMM/HMMM|`*L")
         print("|               |MMMMMMMMMMMMMMMMMMMMbMH'   T,")
         print("$H#:            `*MMMMMMMMMMMMMMMMMMMMb#}'  `?")
-        print("]MMH#             \"\"*\"\"\"\"*#MMMMMMMMMMMMM'    -")
+        #print("]MMH#             \"\"*\"\"\"\"*#MMMMMMMMMMMMM'    -")
         print("MMMMMb_                   |MMMMMMMMMMMP'     :")
         print("HMMMMMMMHo                 `MMMMMMMMMT       .")
         print("?MMMMMMMMP                  9MMMMMMMM}       -")
-        print("-?MMMMMMM                  |MMMMMMMMM?,d-    '")
+        #print("-?MMMMMMM                  |MMMMMMMMM?,d-    '")
         print(" :|MMMMMM-                 `MMMMMMMT .M|.   :")
         print("  .9MMM[                    &MMMMM*' `'    .")
         print("   :9MMk                    `MMM# - ")
@@ -118,8 +118,7 @@ class Game:
         print("        `~,   .                     ./")
         print("            . _                  .-")
         print("              '`--._,dd###pp=\"\"'")
-        print("________________________________________________________________________________________________________________________")
-        input("\n\n\nPress Enter to continue... ")
+        input("Press Enter to continue... ")
 
         while True:
             print("\n\n\n\n***********Chapter 6***********")

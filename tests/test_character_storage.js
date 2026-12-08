@@ -198,6 +198,12 @@ test("?chapter8 opens the arcade directly and returns to the welcome screen", as
   assert.equal(tab.requests.length, 0);
 });
 
+test("?chapter=game opens the arcade directly", () => {
+  const tab = browser(new Map(), false, [], "?chapter=game");
+  assert.equal(tab.sandbox.arcadeOpened, true);
+  assert.equal(tab.requests.length, 0);
+});
+
 test("?chapter=4 starts the game at that chapter without the welcome click", async () => {
   const tab = browser(new Map(), false, [], "?chapter=4");
   await new Promise(resolve => setImmediate(resolve));

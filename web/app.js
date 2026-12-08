@@ -287,7 +287,7 @@ $("arcade-finish").addEventListener("click", async () => {
 
 const urlParams = new URLSearchParams(window.location.search);
 const startChapter = urlParams.get("chapter");
-if (urlParams.has("chapter8") || startChapter === "8") {
+if (urlParams.has("chapter8") || startChapter === "game") {
   standaloneArcade = true;
   $("welcome").hidden = true;
   $("arcade").hidden = false;

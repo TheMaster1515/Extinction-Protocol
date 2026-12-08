@@ -126,8 +126,13 @@ class WebTests(unittest.TestCase):
         output = "".join(event.get("text", "") for event in events)
         self.assertIn("Name: Latest", output)
         self.assertNotIn("Choose which chapter", output)
-        for invalid in ("9", "../1", 3, ""):
+        for invalid in ("9", "game", "../1", 3, ""):
             self.assertEqual(self.request("POST", "/api/start", {"chapter": invalid})[0], 400)
+
+    def test_start_can_jump_to_the_beginning_of_chapter_8(self):
+        cookie = self.start(design=False, chapter="8")
+        events = self.wait_for(cookie, "output")
+        self.assertIn("Welcome to Chapter 8", "".join(event.get("text", "") for event in events))
 
     def test_start_at_level_without_saved_character(self):
         cookie = self.start(design=False)

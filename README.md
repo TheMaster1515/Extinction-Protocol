@@ -11,9 +11,10 @@ packages. From the project folder, run:
 python3 web_server.py
 ```
 
-Open https://extinction-protocol.onrender.com/ (add `?chapter8` to the address to
-go straight to the Chapter 8 arcade, or `?chapter=1` through `?chapter=7` — also
-`2.1` and `2.2` — to start the story at that chapter using your saved character). The website uses the
+Open https://extinction-protocol.onrender.com/ (add `?chapter8` or
+`?chapter=game` to the address to go straight to the Chapter 8 arcade, or `?chapter=game` for the same, or `?chapter=1` through `?chapter=8` — also
+`2.1` and `2.2` — to start the story at that chapter using your saved character;
+`?chapter=8` begins at the start of Chapter 8's story). The website uses the
 existing story and images, and a browser version of the arcade game. Use the
 arrow keys and X to move and fire in the arcade; press P or use the Pause
 button to pause and resume. On a phone, use the directional pad and Fire

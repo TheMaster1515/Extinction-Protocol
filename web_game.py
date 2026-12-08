@@ -108,7 +108,10 @@ def main():
         if start_chapter:
             import chapterX
             chapterZ.CharacterManager().prepare_existing_character("files/character.txt")
-            chapterX.chapterx(start_chapter)
+            if start_chapter == "8":
+                chapter8.Game().chapter8()
+            else:
+                chapterX.chapterx(start_chapter)
         else:
             chapterZ.chapterz()
     except EOFError:
